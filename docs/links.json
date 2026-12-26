@@ -53,12 +53,12 @@
         "label": "Rin",
         "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fmetorsv2.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=rin&artifact=rin-drifter",
         "default": true,
-        "zip": "./files/rin/v29/rin_drifter.zip",
-        "size": 20585231,
-        "sha256": "fa38bb232c9f967a4023a86eeb17f84898cda1cfaaa4e187205554089efe4694",
-        "vpk": "./files/rin/v29/rin_drifter_dir.vpk",
-        "vpkSize": 52734860,
-        "vpkSha256": "b82adeadccfa731ad9ff3ae4b49d1d3e6438dea1d1110ba4700021131aaf7584"
+        "zip": "./files/rin/v30/rin_drifter.zip",
+        "size": 20468464,
+        "sha256": "ae45af24c308943329564d751d212bbb5edde5218bd42494a8633da400181525",
+        "vpk": "./files/rin/v30/rin_drifter_dir.vpk",
+        "vpkSize": 52737964,
+        "vpkSha256": "3038c7691b94ce7c8799b8a054a329eb167a90d258e13894d7091c1d62640088"
       }
     ],
     "kunigami": [
@@ -66,12 +66,12 @@
         "label": "Kunigami",
         "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fmetorsv2.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=kunigami&artifact=kunigami-abrams",
         "default": true,
-        "zip": "./files/kunigami/v30/kunigami_abrams.zip",
-        "size": 22704708,
-        "sha256": "d496c96f7045202745d0303f19b5f80772ca41e619cabde60030dbb161d3a3a7",
-        "vpk": "./files/kunigami/v30/kunigami_abrams_dir.vpk",
-        "vpkSize": 90778745,
-        "vpkSha256": "d2261bec140e39f502776900c8b8c9fc8a763ad06baf78933e654b239f39312e"
+        "zip": "./files/kunigami/v31/kunigami_abrams.zip",
+        "size": 23184207,
+        "sha256": "7952456a089e01ca39e2ae55ff78ae515d0209cd73255c97ce07d7c82749e753",
+        "vpk": "./files/kunigami/v31/kunigami_abrams_dir.vpk",
+        "vpkSize": 90782575,
+        "vpkSha256": "42adf528e5ba11b006b24cfc3e377c77e8bc1329e6d3075e5899fb0d92c706c5"
       }
     ],
     "flowery": [

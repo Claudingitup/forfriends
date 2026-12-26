@@ -17,24 +17,24 @@
     "../media/kunigami_tg_poster.jpg"
   ],
   "homepageUrl": "https://metorsv2.github.io/forfriends/#kunigami",
-  "updatedAt": "2026-12-25T04:09:01Z",
+  "updatedAt": "2026-12-26T23:36:12Z",
   "release": {
-    "id": "kunigami-v30",
-    "contentRevision": "kunigami-v30-r1",
-    "version": "v30",
-    "publishedAt": "2026-12-25T04:09:01Z",
-    "changelog": "v30: Kunigami model, animations, voice, cards and ability names for Abrams.",
+    "id": "kunigami-v31",
+    "contentRevision": "kunigami-v31-r1",
+    "version": "v31",
+    "publishedAt": "2026-12-26T23:36:12Z",
+    "changelog": "v31: Fixed him showing through veils, and he can turn invisible properly.",
     "artifacts": [
       {
         "id": "kunigami-abrams",
         "filename": "kunigami_abrams.zip",
         "format": "zip",
         "download": {
-          "url": "../files/kunigami/v30/kunigami_abrams.zip"
+          "url": "../files/kunigami/v31/kunigami_abrams.zip"
         },
-        "size": 22704708,
+        "size": 23184207,
         "hashes": {
-          "sha256": "d496c96f7045202745d0303f19b5f80772ca41e619cabde60030dbb161d3a3a7"
+          "sha256": "7952456a089e01ca39e2ae55ff78ae515d0209cd73255c97ce07d7c82749e753"
         }
       }
     ],

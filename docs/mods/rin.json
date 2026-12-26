@@ -18,24 +18,24 @@
     "../media/rin.jpg"
   ],
   "homepageUrl": "https://metorsv2.github.io/forfriends/#rin",
-  "updatedAt": "2026-12-25T04:09:01Z",
+  "updatedAt": "2026-12-26T23:36:12Z",
   "release": {
-    "id": "rin-v29",
-    "contentRevision": "rin-v29-r1",
-    "version": "v29",
-    "publishedAt": "2026-12-25T04:09:01Z",
-    "changelog": "v29: model fits Drifter's hitbox better (shorter torso and neck, smaller head).",
+    "id": "rin-v30",
+    "contentRevision": "rin-v30-r1",
+    "version": "v30",
+    "publishedAt": "2026-12-26T23:36:12Z",
+    "changelog": "v30: Fixed him showing through veils, and he can turn invisible properly.",
     "artifacts": [
       {
         "id": "rin-drifter",
         "filename": "rin_drifter.zip",
         "format": "zip",
         "download": {
-          "url": "../files/rin/v29/rin_drifter.zip"
+          "url": "../files/rin/v30/rin_drifter.zip"
         },
-        "size": 20585231,
+        "size": 20468464,
         "hashes": {
-          "sha256": "fa38bb232c9f967a4023a86eeb17f84898cda1cfaaa4e187205554089efe4694"
+          "sha256": "ae45af24c308943329564d751d212bbb5edde5218bd42494a8633da400181525"
         }
       }
     ],

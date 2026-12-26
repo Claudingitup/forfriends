@@ -85,11 +85,11 @@
       "isNsfw": false,
       "descriptionFile": "rin.md",
       "release": {
-        "id": "rin-v29",
-        "contentRevision": "rin-v29-r1",
-        "version": "v29",
-        "changelog": "v29: model fits Drifter's hitbox better (shorter torso and neck, smaller head).",
-        "filesDir": "rin/v29",
+        "id": "rin-v30",
+        "contentRevision": "rin-v30-r1",
+        "version": "v30",
+        "changelog": "v30: Fixed him showing through veils, and he can turn invisible properly.",
+        "filesDir": "rin/v30",
         "variants": [
           {
             "id": "rin",
@@ -138,11 +138,11 @@
         }
       },
       "release": {
-        "id": "kunigami-v30",
-        "contentRevision": "kunigami-v30-r1",
-        "version": "v30",
-        "changelog": "v30: Kunigami model, animations, voice, cards and ability names for Abrams.",
-        "filesDir": "kunigami/v30",
+        "id": "kunigami-v31",
+        "contentRevision": "kunigami-v31-r1",
+        "version": "v31",
+        "changelog": "v31: Fixed him showing through veils, and he can turn invisible properly.",
+        "filesDir": "kunigami/v31",
         "variants": [
           {
             "id": "kunigami",
