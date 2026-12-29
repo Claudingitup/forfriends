@@ -6,20 +6,20 @@
   "gameId": "deadlock",
   "description": "Mods for friends",
   "iconUrl": "./media/icon.png",
-  "homepageUrl": "https://metorsv2.github.io/forfriends/",
+  "homepageUrl": "https://claudingitup.github.io/forfriends/",
   "catalog": {
     "kind": "static",
     "indexUrl": "./catalog.json"
   },
   "networkOrigins": {
     "api": [
-      "https://metorsv2.github.io"
+      "https://claudingitup.github.io"
     ],
     "downloads": [
-      "https://metorsv2.github.io"
+      "https://claudingitup.github.io"
     ],
     "media": [
-      "https://metorsv2.github.io"
+      "https://claudingitup.github.io"
     ]
   }
 }

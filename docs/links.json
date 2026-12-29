@@ -1,11 +1,11 @@
 {
-  "descriptor": "https://metorsv2.github.io/forfriends/dmm-source.json",
-  "addSource": "deadlock-mod-manager://sources/add?url=https%3A%2F%2Fmetorsv2.github.io%2Fforfriends%2Fdmm-source.json",
+  "descriptor": "https://claudingitup.github.io/forfriends/dmm-source.json",
+  "addSource": "deadlock-mod-manager://sources/add?url=https%3A%2F%2Fclaudingitup.github.io%2Fforfriends%2Fdmm-source.json",
   "mods": {
     "black-flash": [
       {
         "label": "Normal: 5% chance, 33% in the zone",
-        "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fmetorsv2.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=black-flash&artifact=black-flash-normal",
+        "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fclaudingitup.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=black-flash&artifact=black-flash-normal",
         "default": true,
         "zip": "./files/black-flash/v30/black_flash_normal.zip",
         "size": 10985783,
@@ -16,7 +16,7 @@
       },
       {
         "label": "High chance: 40%, 65% in the zone",
-        "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fmetorsv2.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=black-flash&artifact=black-flash-high",
+        "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fclaudingitup.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=black-flash&artifact=black-flash-high",
         "default": false,
         "zip": "./files/black-flash/v30/black_flash_high.zip",
         "size": 10985783,
@@ -27,7 +27,7 @@
       },
       {
         "label": "Test: 50%, 75% in the zone",
-        "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fmetorsv2.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=black-flash&artifact=black-flash-test",
+        "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fclaudingitup.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=black-flash&artifact=black-flash-test",
         "default": false,
         "zip": "./files/black-flash/v30/black_flash_test.zip",
         "size": 10985922,
@@ -38,7 +38,7 @@
       },
       {
         "label": "Rare ?% / Team-Wipe",
-        "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fmetorsv2.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=black-flash&artifact=black-flash-rare-teamwipe",
+        "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fclaudingitup.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=black-flash&artifact=black-flash-rare-teamwipe",
         "default": false,
         "zip": "./files/black-flash/v30/black_flash_rare_teamwipe.zip",
         "size": 12621627,
@@ -51,7 +51,7 @@
     "rin": [
       {
         "label": "Rin",
-        "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fmetorsv2.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=rin&artifact=rin-drifter",
+        "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fclaudingitup.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=rin&artifact=rin-drifter",
         "default": true,
         "zip": "./files/rin/v30/rin_drifter.zip",
         "size": 20468464,
@@ -64,7 +64,7 @@
     "kunigami": [
       {
         "label": "Kunigami",
-        "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fmetorsv2.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=kunigami&artifact=kunigami-abrams",
+        "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fclaudingitup.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=kunigami&artifact=kunigami-abrams",
         "default": true,
         "zip": "./files/kunigami/v31/kunigami_abrams.zip",
         "size": 23184207,
@@ -77,7 +77,7 @@
     "flowery": [
       {
         "label": "Flowery",
-        "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fmetorsv2.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=flowery&artifact=flowery-lash",
+        "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fclaudingitup.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=flowery&artifact=flowery-lash",
         "default": true,
         "zip": "./files/flowery/v7.3.1/flowery_lash.zip",
         "size": 39587969,
@@ -90,7 +90,7 @@
     "joker": [
       {
         "label": "Joker",
-        "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fmetorsv2.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=joker&artifact=joker-paradox",
+        "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fclaudingitup.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=joker&artifact=joker-paradox",
         "default": true,
         "zip": "./files/joker/v16/joker_paradox.zip",
         "size": 27449507,
