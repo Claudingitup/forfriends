@@ -482,6 +482,8 @@ def main():
     parts = urlsplit(site)
     if parts.scheme != "https" or not parts.hostname:
         sys.exit("site URL must be public https")
+    if parts.hostname.lower() == "metorsv2.github.io":
+        sys.exit("The GitHub account was renamed: use --site-url https://claudingitup.github.io/forfriends")
     origin = f"https://{parts.hostname.lower()}" + (f":{parts.port}" if parts.port else "")
     roots = dict(r.split("=", 1) for r in a.release_root)
 
