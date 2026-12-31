@@ -21,11 +21,11 @@
       "isNsfw": false,
       "descriptionFile": "black-flash.md",
       "release": {
-        "id": "black-flash-v30",
-        "contentRevision": "black-flash-v30-r3",
-        "version": "v30",
-        "changelog": "v30: remade from scratch. Only a real heavy melee on an enemy hero can trigger it now (no more abilities like Drifter's Rend or Shiv's dash, no troopers). New look: a black ink lance with a red rim shoots forward through the target, with rings, crawling black lightning and ink droplets. Friends on the same chance version now see every Black Flash, not just the big one. Fixed the effect sometimes not showing. Also new: a 4th download, \"Rare ?% / Team-Wipe\" by Corrupted. It has a hidden rare chance and a big finisher when your heavy melee wipes a team. It is built on an older Black Flash, so it does not have v30's new trigger or look. Update: Rare ?% / Team-Wipe now only goes off on a real heavy melee hit on a hero, not on abilities like Solomon's pieces, Drifter's claw or Shiv's dash.",
-        "filesDir": "black-flash/v30",
+        "id": "black-flash-v31",
+        "contentRevision": "black-flash-v31-r1",
+        "version": "v31",
+        "changelog": "v31: bug fix. In v30 another player's big Black Flash could get stuck on your screen, so every heavy melee around you replayed the lightning and flashes, troopers included. It can't stay stuck any more, and someone else's big one only shows on the hero they hit. Everything else is the same as v30. If you have v30, please update. \"Rare ?% / Team-Wipe\" by Corrupted is unchanged: it is built on an older Black Flash and does not have the new trigger or look.",
+        "filesDir": "black-flash/v31",
         "choiceLabel": "Black Flash chance",
         "variants": [
           {
