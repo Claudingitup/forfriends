@@ -333,6 +333,103 @@ JOKER_CSS = """
 """
 
 
+RIEN_CSS = """
+/* Rien (Limbus Company): the ink look of his hero select. Calm = black, ice white, one red thread.
+   While he smiles in the video (--k goes 0 -> 1, set by RIEN_JS) the web behind the card shoots out in red. */
+.card.special-rien { --k: 0; --r: 0%; position: relative; overflow: visible; border: 0; border-radius: 2px;
+  background: linear-gradient(180deg, rgba(6, 8, 15, .2) 40%, rgba(5, 6, 12, .62) 60%, rgba(3, 3, 7, .8));
+  box-shadow: 0 0 0 2px color-mix(in srgb, #ff2b36 calc(var(--k) * 100%), #aebdd1), 0 0 0 7px #020206, 0 0 calc(var(--k) * 46px) 7px rgba(214, 24, 40, calc(var(--k) * .55)); }
+.card.special-rien .hero-media { overflow: hidden; }
+.card.special-rien .hero-media::after { content: ""; position: absolute; inset: auto 0 0; height: 26%; background: linear-gradient(transparent, #06070d); pointer-events: none; }
+.card.special-rien .body { position: relative; isolation: isolate; }
+.card.special-rien .body::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 110px; background: linear-gradient(#06070d, transparent); }
+.ri-frame { position: absolute; z-index: -1; inset: -70px max(-170px, calc((100% - 100vw) / 2 + 10px)); overflow: hidden; pointer-events: none;
+  --f: min(110px, 9%); -webkit-mask: linear-gradient(90deg, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent), linear-gradient(transparent, #000 60px, #000 calc(100% - 60px), transparent); -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent), linear-gradient(transparent, #000 60px, #000 calc(100% - 60px), transparent); mask-composite: intersect; }
+.ri-frame svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; }
+.ri-calm { stroke: #8d9bb4; opacity: .3; -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent); mask-image: radial-gradient(closest-side, #000 72%, transparent); }
+.ri-red { stroke: #e0202f; opacity: calc(var(--k) * .95); clip-path: circle(var(--r) at 50% 14%); }
+.card h2.st-rien { margin: -34px -20px 0; line-height: 0; }
+.st-rien svg { display: block; width: 100%; height: clamp(136px, 26vw, 212px); overflow: hidden; }
+.ri-name { fill: #ffeed8; }
+.ri-shard { fill: #fff; filter: drop-shadow(0 0 5px #5f9bff) drop-shadow(0 0 9px #3a6fd8); }
+.ri-thread { fill: color-mix(in srgb, #ff3431 calc(var(--k) * 100%), #cf1a25); }
+.ri-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; margin: 8px 0 10px; }
+.ri-tags span { background: #d4313a; color: #ffeed8; font: 800 13px/1 Inter, system-ui, "Segoe UI", sans-serif; letter-spacing: .05em; text-transform: uppercase; padding: 6px 10px; }
+.ri-tags span:nth-child(1) { rotate: -1.7deg; } .ri-tags span:nth-child(2) { rotate: 1.2deg; } .ri-tags span:nth-child(3) { rotate: -.9deg; }
+.card.special-rien .st-ver { color: #aebdd1; margin: 0 0 10px; }
+.card.special-rien h3 { color: #d9b56a; }
+.card.special-rien .btn { border-radius: 0; background: #05060b; border: 1px solid #aebdd1; color: #e8eef7; }
+.card.special-rien .btn:hover { background: #1a1f2c; }
+.card.special-rien .btn.primary { background: color-mix(in srgb, #d4202c calc(var(--k) * 100%), #c3d2e6); color: color-mix(in srgb, #fff calc(var(--k) * 100%), #05060b);
+  border-color: transparent; box-shadow: -6px 0 0 #d4202c; margin-left: 6px; }
+.card.special-rien .btn.primary:hover { background: #fff; color: #05060b; }
+@media (max-width: 600px) { .ri-tags span { font-size: 10.5px; padding: 5px 7px; } .ri-tags { gap: 5px 6px; } .card h2.st-rien { margin-top: -18px; } }
+"""
+
+# Runs off the header video's own clock, so the thread and the web always match his smile.
+RIEN_JS = """
+(() => {
+  const card = document.querySelector('.special-rien'), video = card && card.querySelector('video'), thread = card && card.querySelector('.ri-thread');
+  if (!video || !thread) return;
+  const [on, off] = card.querySelector('.st-rien').dataset.smile.split(',').map(Number), shards = [...card.querySelectorAll('.ri-shard')];
+  const ease = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+  // Where the thread runs when he is calm: in from the left, through the eye of the R, behind the I, on under the name.
+  const P = [[-20, 156], [90, 146], [180, 116], [256, 66], [330, 118], [400, 152], [490, 164], [620, 152], [725, 142], [840, 152]];
+  const base = x => { let i = 1; while (i < P.length - 2 && x > P[i + 1][0]) i++;
+    const a = P[i - 1], b = P[i], c = P[i + 1], d = P[Math.min(P.length - 1, i + 2)], w = c[0] - b[0], u = Math.max(0, (x - b[0]) / w);
+    if (x < P[1][0]) { const v = (x - P[0][0]) / (P[1][0] - P[0][0]); return P[0][1] + (P[1][1] - P[0][1]) * v; }
+    const m0 = (c[1] - a[1]) / (c[0] - a[0]) * w, m1 = (d[1] - b[1]) / (d[0] - b[0]) * w, u2 = u * u, u3 = u2 * u;
+    return (2 * u3 - 3 * u2 + 1) * b[1] + (u3 - 2 * u2 + u) * m0 + (3 * u2 - 2 * u3) * c[1] + (u3 - u2) * m1; };
+  let last = -1;
+  const draw = t => {
+    const T = video.duration || 8, w = 2 * Math.PI / T, k = ease((t - on) / .22) * (1 - ease((t - off) / .32)), s = t - on, top = [], bot = [];
+    for (let x = -10; x <= 830; x += 8) {
+      const free = Math.min(1, Math.abs(x - 256) / 150);
+      const calm = base(x) + free * (6 * Math.sin(x / 95 - 2 * w * t) + 3 * Math.sin(x / 47 + 3 * w * t));
+      const m = (x - 410) / 165, inside = Math.abs(m) < 1, open = inside ? 1 - m * m : 0;            // the grin: 330 wide, under the name
+      const up = inside ? 169 + 7 * open : 169 - 20 * Math.min(1, (Math.abs(m) - 1) / 1.5);
+      const shake = s > 0 && s < 1 ? 9 * Math.exp(-6 * s) * Math.sin(x * .085 - s * 75) : 0;
+      const y = calm + (up - calm) * k + shake;
+      top.push(x + ' ' + (y - 1.9).toFixed(1)); bot.unshift(x + ' ' + (y + 1.9 + 25 * k * open).toFixed(1));
+    }
+    thread.setAttribute('d', 'M' + top.join('L') + 'L' + bot.join('L') + 'Z');
+    shards.forEach((e, i) => { const a = w * t * (i % 2 ? 1 : -1) + i * 1.7, d = e.dataset;
+      e.setAttribute('transform', `translate(${(+d.x + 16 * Math.cos(a)).toFixed(1)} ${(+d.y + 9 * Math.sin(a)).toFixed(1)}) rotate(${(24 * Math.sin(a + i)).toFixed(1)}) scale(${(d.s * (.65 + .35 * Math.cos(2 * a))).toFixed(3)} ${d.s})`); });
+    if (k !== last || k) { card.style.setProperty('--k', k.toFixed(3)); card.style.setProperty('--r', (ease((t - on) / .5) * 130).toFixed(1) + '%'); last = k; }
+  };
+  draw(0);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let seen = false, id = 0;
+  const loop = () => { draw(video.currentTime); id = seen ? requestAnimationFrame(loop) : 0; };
+  new IntersectionObserver(l => { seen = l[l.length - 1].isIntersecting; if (seen && !id) id = requestAnimationFrame(loop); }).observe(card);
+})();
+"""
+
+
+def rien_frame():
+    """The web of threads behind Rien's card: straight strands around his face, like the wall in his hero select."""
+    import math
+    import random
+    rng = random.Random(9)
+    cx, cy, n = 580, 170, 19
+    ang = [2 * math.pi * (i + rng.uniform(-.32, .32)) / n for i in range(n)]
+    at = lambda i, r: (cx + r * math.cos(ang[i % n]), cy + r * math.sin(ang[i % n]))
+    strands = {1.2: [], 2.4: [], 6: []}
+    for i in range(n):
+        a, b = at(i, rng.uniform(60, 130)), at(i, 1500)
+        strands[rng.choice([1.2, 2.4, 2.4, 6])].append((*a, *b))
+    for r in (190, 300, 420, 560, 720, 900, 1110):
+        rad = [r * rng.uniform(.86, 1.14) for _ in range(n)]
+        for i in range(n):
+            if rng.random() < .84:
+                strands[rng.choice([1.2, 1.2, 2.4])].append((*at(i, rad[i]), *at(i + 1, rad[(i + 1) % n])))
+    paths = "".join(f'<path stroke-width="{w}" d="' + "".join(f"M{a:.0f} {b:.0f}L{c:.0f} {d:.0f}" for a, b, c, d in l) + '"/>' for w, l in strands.items())
+    box = 'viewBox="0 0 1160 1160" preserveAspectRatio="xMidYMin slice"'
+    return (f'<div class="ri-frame" aria-hidden="true"><svg class="ri-calm" {box}><g id="ri-web">{paths}</g></svg>'
+            f'<svg class="ri-red" {box}><use href="#ri-web"/></svg></div>')
+
+
 FLOWERY_CSS = """
 /* Flowery: gold name with drifting petals -> Omega (white, rainbow, afterimages, menacing letters), 8 s loop like the video */
 .card.special-flowery { border: 2px solid transparent;
@@ -419,7 +516,7 @@ def _bolt_set(seed, spans):
 
 
 def special_title(t, fallback, version):
-    """Big animated name for a special card. Styles: ember, kunigami, rin, blackflash, joker, flowery."""
+    """Big animated name for a special card. Styles: ember, kunigami, rin, blackflash, joker, flowery, rien."""
     e = html.escape
     text = e(t.get("text", fallback).upper())
     style = t["style"]
@@ -433,6 +530,15 @@ def special_title(t, fallback, version):
         inner = (f'<span class="st-word"><span class="jk-burst w" aria-hidden="true"></span><span class="jk-burst" aria-hidden="true"></span>'
                  f'{stars}{letters}</span>')
         return f'<h2 class="st st-{style}" aria-label="{text}">{inner}</h2>{ver}'
+    if style == "rien":
+        name = open(os.path.join(HERE, "media", "rien_name.path"), encoding="utf-8").read()
+        shards = "".join(f'<path class="ri-shard" data-x="{x}" data-y="{y}" data-s="{k}" d="M-3 -9L6 -2L3 9L-6 2Z"/>'
+                         for x, y, k in [(70, 78, 1.1), (160, 40, .7), (676, 60, .8), (752, 104, 1.2), (640, 186, .6), (120, 188, .65)])
+        tags = "".join(f"<span>{e(x)}</span>" for x in t.get("tags", []))
+        return (f'<h2 class="st st-{style}" aria-label="{text}" data-smile="{",".join(map(str, t["smile"]))}">'
+                f'<svg viewBox="0 0 820 212" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{shards}<path class="ri-thread"/>'
+                f'<path class="ri-name" transform="translate(210 20) scale(.387)" d="{name}"/></svg></h2>'
+                f'<div class="ri-tags">{tags}</div>{ver}')
     if style == "flowery":
         ghosts = "".join(f'<span class="fw-g g{i}" aria-hidden="true">{text}</span>' for i in range(1, 5))
         gos = "".join(f'<span class="fw-go{c}" aria-hidden="true" style="{st}">{_go_svg()}</span>' for c, st in [
@@ -727,7 +833,7 @@ def write_page(path, cfg, descriptor_url, add_link, page_mods, site_head=""):
             title_html = f'<h2>{e(mod["title"])} <span class="ver">{e(m["version"])}</span></h2>'
         cards.append(f"""
 <section class="card{(' special special-' + sp['title']['style']) if sp.get('title') else (' special' if sp else '')}" id="{e(mod['id'])}">
-  {header}
+  {rien_frame() if (sp.get('title') or {}).get('style') == 'rien' else ''}{header}
   <div class="body">
     {title_html}
     <p>{intro}</p>
@@ -753,8 +859,9 @@ def write_page(path, cfg, descriptor_url, add_link, page_mods, site_head=""):
     if any((x["mod"].get("special") or {}).get("title") for x in page_mods):
         font_b64 = base64.b64encode(open(os.path.join(HERE, "media", "fonts", "anton_title.woff2"), "rb").read()).decode()
         special_css = ('@font-face { font-family: "StTitle"; src: url(data:font/woff2;base64,' + font_b64
-                       + ') format("woff2"); font-display: block; }' + SPECIAL_CSS + RIN_CSS + rin_css() + JOKER_CSS + FLOWERY_CSS)
+                       + ') format("woff2"); font-display: block; }' + SPECIAL_CSS + RIN_CSS + rin_css() + JOKER_CSS + FLOWERY_CSS + RIEN_CSS)
         special_svg = RIPPLE_SVG
+    has_rien = any(((x["mod"].get("special") or {}).get("title") or {}).get("style") == "rien" for x in page_mods)
     page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -814,7 +921,7 @@ code {{ background: #241c1f; padding: 2px 6px; border-radius: 6px; word-break: b
 {''.join(cards) if cards else '<section class="card"><div class="body"><h2>Mods coming soon</h2><p>Nothing here yet. Check back later.</p></div></section>'}
 {tools_html}
 </main>
-</body>
+{"<script>" + RIEN_JS + "</script>" if has_rien else ""}</body>
 </html>
 """
     with open(path, "w", encoding="utf-8", newline="\n") as f:

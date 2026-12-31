@@ -245,6 +245,59 @@
       },
       "cleared": true,
       "embedColor": "#e60012"
+    },
+    {
+      "id": "rien",
+      "title": "Rien",
+      "hero": "yamato",
+      "contentType": "skins",
+      "tags": [
+        "rien",
+        "limbus company",
+        "index",
+        "yamato",
+        "skin",
+        "model change"
+      ],
+      "image": "rien_select_poster.jpg",
+      "isNsfw": false,
+      "descriptionFile": "rien.md",
+      "special": {
+        "headerVideo": "rien_select.mp4",
+        "headerPoster": "rien_select_poster.jpg",
+        "title": {
+          "style": "rien",
+          "text": "RIEN",
+          "tags": [
+            "The House of Spiders",
+            "The Oracle's Proxy",
+            "Index Nursefather"
+          ],
+          "smile": [
+            5.18,
+            7.6
+          ]
+        }
+      },
+      "release": {
+        "id": "rien-v1",
+        "contentRevision": "rien-v1-r1",
+        "version": "v1",
+        "changelog": "First version here.",
+        "filesDir": "rien/v1",
+        "variants": [
+          {
+            "id": "rien",
+            "label": "Rien",
+            "artifactId": "rien-yamato",
+            "filename": "rien_yamato.zip",
+            "vpkPath": "rien_yamato_dir.vpk",
+            "default": true
+          }
+        ]
+      },
+      "cleared": false,
+      "embedColor": "#c21a2c"
     }
   ],
   "tools": [
