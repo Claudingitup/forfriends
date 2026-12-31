@@ -7,43 +7,43 @@
         "label": "Normal: 5% chance, 33% in the zone",
         "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fclaudingitup.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=black-flash&artifact=black-flash-normal",
         "default": true,
-        "zip": "./files/black-flash/v30/black_flash_normal.zip",
-        "size": 10985783,
-        "sha256": "409cb5b513b0b7dc730e27696af4a25a78854f1e714caa9bda2bd14f7b2ce79c",
-        "vpk": "./files/black-flash/v30/black_flash_normal_dir.vpk",
-        "vpkSize": 35645533,
-        "vpkSha256": "92b14cbd9b50cdbe1aa6308ad1a34c860bdd6621a422437081d33aa9a555eddc"
+        "zip": "./files/black-flash/v31/black_flash_normal.zip",
+        "size": 10982130,
+        "sha256": "829e2ac913df9c0104fcb204e5fadc9fbd99adb43e0bf57b83f4e2fb5c734446",
+        "vpk": "./files/black-flash/v31/black_flash_normal_dir.vpk",
+        "vpkSize": 35759501,
+        "vpkSha256": "8d7052dba0842d878184cbff7b3715691b62c7f1a4e4b33ddbdbd4e87add4159"
       },
       {
         "label": "High chance: 40%, 65% in the zone",
         "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fclaudingitup.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=black-flash&artifact=black-flash-high",
         "default": false,
-        "zip": "./files/black-flash/v30/black_flash_high.zip",
-        "size": 10985783,
-        "sha256": "c39ffd69a5f71451052d3501ef9440e6a5ac5daecd1eb40985de4f24b37e3659",
-        "vpk": "./files/black-flash/v30/black_flash_high_dir.vpk",
-        "vpkSize": 35645533,
-        "vpkSha256": "9dfcbe0150f1c1919d124d366b58e87e67376889a15b26beca2ab770da8c3afe"
+        "zip": "./files/black-flash/v31/black_flash_high.zip",
+        "size": 10982124,
+        "sha256": "b1d4391c89e423299dfa5a97fe11fe3fc7a3056414b39105afcb16c8e62a2855",
+        "vpk": "./files/black-flash/v31/black_flash_high_dir.vpk",
+        "vpkSize": 35759501,
+        "vpkSha256": "ce09d38331df779c8e8b5edf8edc659e4064678c46f55d28127dded690f4224c"
       },
       {
         "label": "Test: 50%, 75% in the zone",
         "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fclaudingitup.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=black-flash&artifact=black-flash-test",
         "default": false,
-        "zip": "./files/black-flash/v30/black_flash_test.zip",
-        "size": 10985922,
-        "sha256": "67bce5e78609472299d188caffbc78274bb59cbfc9bfaa920710cfffe282fe84",
-        "vpk": "./files/black-flash/v30/black_flash_test_dir.vpk",
-        "vpkSize": 35645704,
-        "vpkSha256": "9c090c1259d570d499b940cdc0d836e83a257f544ce9efc1e0ff47f962aa1496"
+        "zip": "./files/black-flash/v31/black_flash_test.zip",
+        "size": 10982277,
+        "sha256": "7749fc2f2d8ab49e0b581f547ddc015afa6b0f491df1f3c3b8b6fa1126743f77",
+        "vpk": "./files/black-flash/v31/black_flash_test_dir.vpk",
+        "vpkSize": 35759674,
+        "vpkSha256": "92f3b43e20646f82a59598109e4cc59cdd23b631b821f5efda038f380157b923"
       },
       {
         "label": "Rare ?% / Team-Wipe",
         "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fclaudingitup.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=black-flash&artifact=black-flash-rare-teamwipe",
         "default": false,
-        "zip": "./files/black-flash/v30/black_flash_rare_teamwipe_v15.zip",
+        "zip": "./files/black-flash/v31/black_flash_rare_teamwipe_v15.zip",
         "size": 12623951,
         "sha256": "379a1e57544905f5fdf0c77e940a522962747bdf6400bf5fbe542fdac1c96660",
-        "vpk": "./files/black-flash/v30/black_flash_rare_teamwipe_dir.vpk",
+        "vpk": "./files/black-flash/v31/black_flash_rare_teamwipe_dir.vpk",
         "vpkSize": 19369532,
         "vpkSha256": "6da901c4a0db900bfed99faa4bf9b00da208e218be396861dba65391397b2ec1"
       }
