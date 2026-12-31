@@ -17,12 +17,12 @@
     "../media/kunigami_tg_poster.jpg"
   ],
   "homepageUrl": "https://claudingitup.github.io/forfriends/#kunigami",
-  "updatedAt": "2026-12-26T23:36:12Z",
+  "updatedAt": "2026-12-31T02:02:53Z",
   "release": {
     "id": "kunigami-v31",
     "contentRevision": "kunigami-v31-r1",
     "version": "v31",
-    "publishedAt": "2026-12-26T23:36:12Z",
+    "publishedAt": "2026-12-31T02:02:53Z",
     "changelog": "v31: Fixed him showing through veils, and he can turn invisible properly.",
     "artifacts": [
       {

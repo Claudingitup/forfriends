@@ -40,12 +40,12 @@
         "label": "Rare ?% / Team-Wipe",
         "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fclaudingitup.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=black-flash&artifact=black-flash-rare-teamwipe",
         "default": false,
-        "zip": "./files/black-flash/v30/black_flash_rare_teamwipe.zip",
-        "size": 12621627,
-        "sha256": "46911c069b5e4d92dde75ffc0174525fc827e297a59c86ebf678e207492591dd",
+        "zip": "./files/black-flash/v30/black_flash_rare_teamwipe_v15.zip",
+        "size": 12623951,
+        "sha256": "379a1e57544905f5fdf0c77e940a522962747bdf6400bf5fbe542fdac1c96660",
         "vpk": "./files/black-flash/v30/black_flash_rare_teamwipe_dir.vpk",
-        "vpkSize": 19365328,
-        "vpkSha256": "1df79a9eb1f47db3e4dccf8ed5b6dff3e8e6a98622b9406158f2c668cfa4c843"
+        "vpkSize": 19369532,
+        "vpkSha256": "6da901c4a0db900bfed99faa4bf9b00da208e218be396861dba65391397b2ec1"
       }
     ],
     "rin": [
