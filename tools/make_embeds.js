@@ -13,8 +13,9 @@ const VIDEO_S = { joker: 0.3, flowery: 0.3, rien: 6.4 };
   const out = path.join(__dirname, 'media', 'embed');
   fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 900, height: 1100 }, deviceScaleFactor: 1.5 });
-  await page.goto('file://' + path.resolve(process.argv[2] || path.join(__dirname, '..', 'docs', 'index.html')));
+  const page = await browser.newPage({ viewport: { width: 860, height: 1500 }, deviceScaleFactor: 1.5 });
+  const url = 'file://' + path.resolve(process.argv[2] || path.join(__dirname, '..', 'docs', 'index.html'));
+  await page.goto(url);
   // Fixed header height (wide picture), and no version label so the picture stays valid across updates.
   await page.addStyleTag({ content: `
     .card.special .hero-media { height: 300px !important; max-height: none !important; aspect-ratio: auto !important; }
@@ -24,9 +25,10 @@ const VIDEO_S = { joker: 0.3, flowery: 0.3, rien: 6.4 };
     .ver { visibility: hidden !important; }` });
   for (const id of await page.$$eval('.card.special', c => c.map(x => x.id))) {
     if (process.argv[3] && id !== process.argv[3]) continue;
+    await page.goto(url + '#' + id);  // opens the full card, as on the site
+    await page.waitForSelector(`.sheet[open] #${id}`);
     const box = await page.evaluate(async ([id, t, at]) => {
       const card = document.getElementById(id);
-      card.scrollIntoView();
       document.getAnimations().forEach(a => { a.pause(); a.currentTime = t; });
       card.querySelectorAll('svg').forEach(s => { s.pauseAnimations(); s.setCurrentTime(t / 1000); });
       const v = card.querySelector('video');
@@ -35,10 +37,10 @@ const VIDEO_S = { joker: 0.3, flowery: 0.3, rien: 6.4 };
         await new Promise(r => { v.onseeked = r; v.currentTime = at ?? v.duration - 0.05; setTimeout(r, 3000); });
         await new Promise(r => setTimeout(r, 400));  // Rien's card follows the video's clock
       }
-      const a = card.getBoundingClientRect(), p = card.querySelector('.body p').getBoundingClientRect();
-      return { x: a.left + scrollX, y: a.top + scrollY, width: a.width, height: p.top - a.top - 4 };
+      const a = card.getBoundingClientRect(), p = card.querySelector('.body p:not(.who)').getBoundingClientRect();
+      return { x: a.left, y: a.top, width: a.width, height: p.top - a.top - 4 };
     }, [id, TITLE_MS[id] ?? 1500, VIDEO_S[id]]);
-    await page.screenshot({ path: path.join(out, id + '.jpg'), type: 'jpeg', quality: 88, fullPage: true, clip: box });
+    await page.screenshot({ path: path.join(out, id + '.jpg'), type: 'jpeg', quality: 88, clip: box });
     console.log(id, Math.round(box.width * 1.5) + 'x' + Math.round(box.height * 1.5));
   }
   await browser.close();

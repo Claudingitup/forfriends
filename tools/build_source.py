@@ -14,6 +14,7 @@ import base64
 import hashlib
 import html
 import json
+import math
 import os
 import shutil
 import sys
@@ -22,6 +23,8 @@ from datetime import datetime, timezone
 from urllib.parse import quote, urlsplit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# Names shown on the grid when they differ from the capitalised hero id.
+HERO_NAMES = {None: "Every hero"}
 GENERATED = ["dmm-source.json", "catalog.json", "links.json", "index.html", ".nojekyll", "mods", "files", "media"]
 
 
@@ -569,8 +572,40 @@ def special_title(t, fallback, version):
                  f'<svg class="bf-bolts a" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">{bolts_a}</svg>'
                  f'<svg class="bf-bolts b" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">{bolts_b}</svg></span>')
     else:
-        inner = f'<span class="st-word ember">{text}</span>'
+        own = style_file(style, "html")  # {NAME} stands for the name
+        inner = '<span class="st-word">' + own.strip().replace("{NAME}", text) + "</span>" if own else f'<span class="st-word ember">{text}</span>'
     return f'<h2 class="st st-{style}">{inner}</h2>{ver}'
+
+
+BUILT_IN_STYLES = ("blackflash", "rin", "kunigami", "flowery", "joker", "rien")
+
+
+def style_file(style, ext):
+    """A mod's own card style: tools/styles/<style>.css, and .html when the name needs its own markup."""
+    f = os.path.join(HERE, "styles", f"{style}.{ext}")
+    return open(f, encoding="utf-8").read() if os.path.exists(f) else None
+
+
+def check_look(mod):
+    """Every card on the page needs its own animated look; a plain card is refused (see CLAUDE.md)."""
+    sp, tile = mod.get("special") or {}, mod.get("tile") or {}
+    style = (sp.get("title") or {}).get("style")
+    css = style_file(style, "css") if style and style not in BUILT_IN_STYLES else None
+    missing = []
+    if not style:
+        missing.append('"special": {"title": {"style": ..., "text": ...}}')
+    elif style not in BUILT_IN_STYLES and not css:
+        missing.append(f"tools/styles/{style}.css")
+    elif css and "@keyframes" not in css:
+        missing.append(f"an animation for the name in tools/styles/{style}.css")
+    if not (sp.get("headerVideo") or sp.get("headerAlt") or style in BUILT_IN_STYLES):
+        missing.append('a moving header ("headerVideo" + "headerPoster")')
+    missing += [f'"tile": {{"{k}": ...}}' for k in ("focus", "nameSize", "nameMax") if not tile.get(k)]
+    missing += [] if mod.get("embedColor") else ['"embedColor"']
+    if not os.path.exists(os.path.join(HERE, "media", "embed", mod["id"] + ".jpg")):
+        print(f"NOTE {mod['id']}: no Discord picture yet, run: node tools/make_embeds.js docs/index.html {mod['id']}")
+    if missing:
+        sys.exit(f"{mod['id']}: this card would not match the page. Missing: " + "; ".join(missing) + ". Read CLAUDE.md.")
 
 
 def main():
@@ -622,11 +657,17 @@ def main():
     os.makedirs(os.path.join(a.out, "media"), exist_ok=True)
     shutil.copy(os.path.join(HERE, "media", "icon.png"), os.path.join(a.out, "media", "icon.png"))
 
+    for key in ("art", "avatar"):
+        if cfg.get("geek"):
+            shutil.copy(os.path.join(HERE, "media", cfg["geek"][key]), os.path.join(a.out, "media", os.path.basename(cfg["geek"][key])))
+
     items, page_mods = [], []
     for mod in cfg["mods"]:
         if not mod.get("cleared") and not a.draft:
             print(f"SKIP {mod['id']}: not cleared for sharing")
             continue
+        if not a.draft:
+            check_look(mod)
         rel = mod["release"]
         src_dir = roots.get(mod["id"]) or sys.exit(f"--release-root {mod['id']}=FOLDER missing")
         files_rel = f"files/{rel['filesDir']}"
@@ -803,6 +844,29 @@ def write_share_pages(out, site, cfg, page_mods):
     return embed_head("Deadlock mods", cfg["name"], text, f"{site}/", gallery[-1]["media"]["url"], None, "#e8543a", blocks)
 
 
+# Round nerd glasses: big on the picture, small as the badge on the avatar.
+GLASSES_SVG = ('<svg class="geek-spec" viewBox="0 0 200 90" aria-hidden="true"><defs><clipPath id="gk-l"><circle cx="50" cy="46" r="35"/><circle cx="150" cy="46" r="35"/></clipPath></defs>'
+               '<g clip-path="url(#gk-l)"><rect width="200" height="90" fill="#fff" opacity=".16"/><path class="gl" d="M0 90L40 0H58L18 90Z M26 90L66 0H72L32 90Z" fill="#fff" opacity=".8"/></g>'
+               '<g fill="none" stroke="#050305" stroke-width="10" stroke-linecap="round"><circle cx="50" cy="46" r="38"/><circle cx="150" cy="46" r="38"/><path d="M88 40Q100 30 112 40M12 40L2 34M188 40L198 34"/></g>'
+               '<rect x="92" y="28" width="16" height="13" rx="2" fill="#f4eef0" stroke="#050305" stroke-width="3"/></svg>')
+BADGE_SVG = ('<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#050305"/><circle cx="50" cy="50" r="40" fill="#ff1632"/>'
+             '<g fill="#fff" stroke="#050305" stroke-width="6"><circle cx="34" cy="51" r="13"/><circle cx="66" cy="51" r="13"/></g>'
+             '<path d="M46 48Q50 44 54 48M21 48L14 44M79 48L86 44" fill="none" stroke="#050305" stroke-width="6" stroke-linecap="round"/></svg>')
+
+
+def geek_html(g):
+    """Geek of the week ("geek" in mods_config.json). Only the display name, never a username."""
+    if not g:
+        return ""
+    e = html.escape
+    return f"""<section class="cell geek" aria-label="Geek of the week"><div class="geek-card">
+  <div class="geek-art"><img src="./media/{e(os.path.basename(g['art']))}" alt="">{GLASSES_SVG if g.get('glasses') else ''}
+    <div class="geek-me"><img src="./media/{e(os.path.basename(g['avatar']))}" alt="">{BADGE_SVG}</div></div>
+  <div class="geek-text"><h2>GEEK OF THE WEEK</h2><p class="geek-name">{e(g['name'].upper())}</p></div>
+</div></section>
+"""
+
+
 def write_page(path, cfg, descriptor_url, add_link, page_mods, site_head=""):
     e = html.escape
     cards = []
@@ -823,19 +887,28 @@ def write_page(path, cfg, descriptor_url, add_link, page_mods, site_head=""):
                       + (f'<span class="credit">{e(sp["credit"])}</span>' if sp.get("credit") else "") + '</div>')
         else:
             header = f'<img src="./{e(m["img"])}" alt="{e(mod["title"])}" style="object-position: {e(mod.get("imageFocus", "center"))}">'
+            art = '<div class="bf-art" aria-hidden="true"></div>' if (sp.get("title") or {}).get("style") == "blackflash" else ""
             if sp.get("headerAlt"):
                 # Second picture that fades in over the first (Rin: shown while the Destroyer side is winning).
-                header = (f'<div class="hero-media">{header}<img class="hero-alt {e(sp.get("headerAltAnim", ""))}" src="./media/{e(sp["headerAlt"])}" '
-                          f'alt="" aria-hidden="true" style="object-position: {e(sp.get("headerAltFocus", "center"))}"></div>')
+                art = (f'<img class="hero-alt {e(sp.get("headerAltAnim", ""))}" src="./media/{e(sp["headerAlt"])}" '
+                          f'alt="" aria-hidden="true" style="object-position: {e(sp.get("headerAltFocus", "center"))}">')
+            header = f'<div class="hero-media">{header}{art}</div>'
         if sp.get("title"):
             title_html = special_title(sp["title"], mod["title"], m["version"])
         else:
             title_html = f'<h2>{e(mod["title"])} <span class="ver">{e(m["version"])}</span></h2>'
+        # Grid tile: glow colour, picture crop and name size (share of the tile's width, and a ceiling).
+        tile = mod.get("tile") or {}
+        who = HERO_NAMES.get(mod.get("hero"), (mod.get("hero") or "Every hero").title())
+        if len(m["links"]) > 1:
+            who += f', {len(m["links"])} versions'
         cards.append(f"""
+<div class="cell" data-mod="{e(mod['id'])}" style="--c: {e(mod.get('embedColor', '#c8182a'))}; --p: {e(tile.get('focus', mod.get('imageFocus', 'center')))}; --fs: {e(tile.get('nameSize', '15cqw'))}; --fm: {e(tile.get('nameMax', '80px'))}">
 <section class="card{(' special special-' + sp['title']['style']) if sp.get('title') else (' special' if sp else '')}" id="{e(mod['id'])}">
   {rien_frame() if (sp.get('title') or {}).get('style') == 'rien' else ''}{header}
   <div class="body">
     {title_html}
+    <p class="who">{e(who)}</p>
     <p>{intro}</p>
     {'<p class="hint">Pick one version. Only enable one at a time.</p>' if len(m["links"]) > 1 else ''}
     <h3>Install (normal DMM)</h3>
@@ -844,22 +917,27 @@ def write_page(path, cfg, descriptor_url, add_link, page_mods, site_head=""):
     <h3>One click (DMM Nightly, or 2.4 and newer)</h3>
     <div class="btns">{btns}</div>
   </div>
-</section>""")
+</section><a class="hit" href="#{e(mod['id'])}" aria-label="Open {e(mod['title'])}"></a></div>""")
     # Browser tools hosted next to the source (folders under docs/ that this script never rewrites).
+    bars = "".join(f'<i style="--a:{.25 + .7 * abs(math.sin(i * .71 + .71)):.2f};--b:{.25 + .7 * abs(math.sin(i * 1.37 + 1.37)):.2f};animation-duration:{1.1 + (i * 7 % 10) / 9:.2f}s"></i>'
+                   for i in range(36))
     tools_html = "".join(f"""
-<section class="card" id="tool-{e(tl['id'])}">
+<div class="cell tool" style="--span: {4 - len(page_mods) % 4}; --span2: {2 - len(page_mods) % 2}"><section class="card" id="tool-{e(tl['id'])}">
   <div class="body">
     <h2>{e(tl['title'])} <span class="ver">tool</span></h2>
     <p>{e(tl['text'])}</p>
     <div class="btns"><a class="btn primary" href="./{e(tl['path'])}">Open {e(tl['title'])}</a></div>
   </div>
-</section>""" for tl in cfg.get("tools", []))
+  <div class="eq" aria-hidden="true">{bars}</div>
+</section></div>""" for tl in cfg.get("tools", []))
     special_css = ""
     special_svg = ""
     if any((x["mod"].get("special") or {}).get("title") for x in page_mods):
         font_b64 = base64.b64encode(open(os.path.join(HERE, "media", "fonts", "anton_title.woff2"), "rb").read()).decode()
         special_css = ('@font-face { font-family: "StTitle"; src: url(data:font/woff2;base64,' + font_b64
-                       + ') format("woff2"); font-display: block; }' + SPECIAL_CSS + RIN_CSS + rin_css() + JOKER_CSS + FLOWERY_CSS + RIEN_CSS)
+                       + ') format("woff2"); font-display: block; }' + SPECIAL_CSS + RIN_CSS + rin_css() + JOKER_CSS + FLOWERY_CSS + RIEN_CSS
+                       + "".join(style_file(x, "css") or "" for x in dict.fromkeys(
+                           ((m["mod"].get("special") or {}).get("title") or {}).get("style", "") for m in page_mods) if x not in BUILT_IN_STYLES))
         special_svg = RIPPLE_SVG
     has_rien = any(((x["mod"].get("special") or {}).get("title") or {}).get("style") == "rien" for x in page_mods)
     page = f"""<!DOCTYPE html>
@@ -899,6 +977,7 @@ h3 {{ font-size: 15px; margin: 16px 0 4px; color: #f2c4c8; }}
 .hero-media .credit {{ position: absolute; right: 10px; top: 8px; font-size: 12px; color: #effff1; background: rgba(18, 60, 26, .55); padding: 2px 8px; border-radius: 6px;
   border: 1px solid #5dff7a; box-shadow: 0 0 8px rgba(93, 255, 122, .6), inset 0 0 6px rgba(93, 255, 122, .35); text-shadow: 0 0 4px rgba(93, 255, 122, .6); }}
 {special_css}
+{open(os.path.join(HERE, "grid.css"), encoding="utf-8").read()}
 .sr {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }}
 .small {{ font-size: 13px; color: #aaa; }}
 .small a, .steps a:not(.btn) {{ color: #ff8a95; }}
@@ -908,8 +987,12 @@ code {{ background: #241c1f; padding: 2px 6px; border-radius: 6px; word-break: b
 <body>
 {special_svg}
 <main>
-<header><img src="./media/icon.png" alt=""><div><h1>{e(cfg['name'])}</h1><div class="small">{e(cfg['description'])}</div></div></header>
-<div class="steps">
+<header><img src="./media/icon.png" alt=""><div><h1>{e(cfg['name'])}</h1><div class="small">{e(cfg['description'])}</div></div><a class="how" href="#how">How to install</a></header>
+<div class="grid">
+{''.join(cards) if cards else '<section class="card"><div class="body"><h2>Mods coming soon</h2><p>Nothing here yet. Check back later.</p></div></section>'}
+{tools_html}
+</div>
+<div class="steps" id="how">
   <strong>How to install</strong>
   <ol>
     <li>Get <a href="https://deadlockmods.app/">Deadlock Mod Manager</a> (DMM).</li>
@@ -918,9 +1001,10 @@ code {{ background: #241c1f; padding: 2px 6px; border-radius: 6px; word-break: b
   </ol>
   <p class="small">On DMM Nightly (or 2.4 and newer once it is out) you can instead <a href="{e(add_link)}">add For friends as a mod source</a> once and use the one-click buttons, and updates arrive automatically. If DMM asks, press <b>Add</b>. Manual: <b>Settings &gt; Mods &gt; Mod sources &gt; Add source</b>, paste <code>{e(descriptor_url)}</code>.</p>
 </div>
-{''.join(cards) if cards else '<section class="card"><div class="body"><h2>Mods coming soon</h2><p>Nothing here yet. Check back later.</p></div></section>'}
-{tools_html}
+{geek_html(cfg.get("geek"))}<dialog class="sheet" aria-label="Mod"><button class="close" aria-label="Close">&times;</button></dialog>
 </main>
+<script>
+{open(os.path.join(HERE, "grid.js"), encoding="utf-8").read()}</script>
 {"<script>" + RIEN_JS + "</script>" if has_rien else ""}</body>
 </html>
 """

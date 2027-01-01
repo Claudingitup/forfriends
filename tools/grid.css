@@ -1,0 +1,101 @@
+/* The mod grid: four cards in a row (two on a phone). Every card keeps its own animated name, border and
+   header video, its light spills onto the cards around it, and a click opens the full card in .sheet. */
+main { max-width: none; padding: 0 0 70px; overflow: clip; background: #0a080b; }
+main > header { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; padding: 22px 24px 18px; }
+main > header img { width: 48px; height: 48px; }
+.how { margin-left: auto; color: #ff8a95; font-weight: 600; text-decoration: none; padding: 10px 0; white-space: nowrap; }
+.steps { position: relative; z-index: 1; max-width: 1352px; margin: 18px auto 0; scroll-margin-top: 20px; }
+@media (max-width: 1400px) { .steps { margin-inline: 24px; } }
+.grid { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; max-width: 1400px; margin: 0 auto; padding: 14px 24px 30px; }
+.cell { position: relative; min-width: 0; container-type: inline-size; }
+.cell::before { content: ""; position: absolute; z-index: -1; inset: -42% -62%; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 62%, transparent), color-mix(in srgb, var(--c) 24%, transparent) 50%, transparent); animation: spill 8s ease-in-out infinite; }
+.cell:nth-child(even)::before { animation-delay: -4s; }
+@keyframes spill { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.hit { position: absolute; inset: 0; z-index: 4; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.hit:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+.grid .card { position: relative; display: flex; flex-direction: column; height: 100%; margin: 0; }
+.grid .hero-media { position: relative; flex: none; aspect-ratio: 1 / 1; overflow: hidden; }
+.grid .hero-media > img, .grid .hero-media > video { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; aspect-ratio: auto; object-fit: cover; transition: scale .35s; }
+.grid .hero-media > :is(img, video):not(.hero-alt) { object-position: var(--p) !important; }
+.grid .rin-alt { object-position: 72% 50% !important; }
+.cell:hover .hero-media > :is(img, video) { scale: 1.04; }
+.grid .body { flex: 1; display: flex; flex-direction: column; padding: 14px 14px 16px; }
+.grid .card.special .body > :not(h2):not(.who):not(.btns), .grid .st-ver, .grid .ri-tags { display: none !important; }
+.grid .card h2.st { margin: 0 !important; min-height: min(30cqw, 100px); display: flex; align-items: center; justify-content: center; font-size: min(var(--fs), var(--fm)); white-space: nowrap; }
+.grid .card h2.st.st-joker { margin-bottom: .2em !important; }
+.grid .card h2.st-rien { line-height: 0; }
+.grid .st-rien svg { height: min(25.8cqw, 150px); }
+.grid .st-flowery .fw-go.far { display: none; }
+.who { text-align: center; color: #d9d3d6; font-weight: 600; font-size: 15px; margin: 2px 0 14px; }
+.grid .btns { margin-top: auto; }
+.grid .card.special .btns { display: none; }
+.grid .card.special .btns:has(.primary) { display: flex; }
+.grid .card.special .btn:not(.primary) { display: none; }
+.grid .card.special .btn.primary { position: relative; z-index: 5; flex: 1; margin: 0; text-align: center; font-size: 15px; padding: 11px 6px; }
+.grid .ri-frame { inset: -60px -46%; } .grid .ri-calm { display: none; }
+.grid .special-joker .hero-media::before, .grid .special-joker .hero-media::after { height: 18px; }
+/* Black Flash: the name's own black lightning also strikes across the picture, in the same beat */
+.bf-art { position: absolute; inset: 0; pointer-events: none; }
+.bf-art .bf-bolts { left: -10%; top: 8%; width: 120%; height: 62%; }
+.grid .special-blackflash .hero-media > img { animation: bfpunch 1.8s infinite; }
+@keyframes bfpunch { 0%, 30% { transform: scale(1.02); } 33% { transform: scale(1.055); } 60%, 100% { transform: scale(1.02); } }
+
+/* browser tools: a card that fills the rest of the last row, with a moving equaliser */
+.tool { grid-column: span var(--span, 2); --c: #8a2c4a; }
+.grid .tool .card { overflow: hidden; border-radius: 4px; border: 1px solid #5a3a48; background: #151014; }
+.grid .tool .body { flex: none; padding: 30px 28px 20px; }
+.tool h2 { font-size: 30px; line-height: 1.1; } .tool .body > p { margin: 10px 0 20px; max-width: 54ch; }
+.eq { flex: 1; min-height: 90px; display: flex; align-items: flex-end; gap: 5px; padding: 0 28px; }
+.eq i { flex: 1; height: 100%; transform-origin: bottom; background: linear-gradient(#ff5d6c, #8a1830); animation: eq 2s ease-in-out infinite alternate; }
+@keyframes eq { 0% { transform: scaleY(.12); } 35% { transform: scaleY(var(--a)); } 60% { transform: scaleY(.3); } 100% { transform: scaleY(var(--b)); } }
+
+/* the opened mod: the full card */
+dialog.sheet { width: min(900px, 100vw); max-width: none; max-height: 100dvh; margin: auto; padding: 20px; border: 0; background: none; color: inherit; overflow: hidden auto; }
+dialog.sheet::backdrop { background: rgba(4, 2, 5, .86); }
+body:has(.sheet[open]) { overflow: hidden; }
+.sheet .card { margin: 0; } .sheet .who, .sheet .bf-art { display: none; }
+.sheet .close { position: sticky; top: 0; z-index: 9; display: block; margin: 0 0 8px auto; width: 44px; height: 44px; border: 1px solid #777; background: #0b090b; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+
+@media (max-width: 1000px) {
+  .grid { gap: 14px; padding-inline: 14px; } .grid .body { padding: 8px 8px 10px; }
+  .grid .card.special .btn.primary { font-size: 13px; }
+  .who { font-size: 13px; } .grid .credit { font-size: 10px; padding: 1px 5px; }
+  .grid .tool .body { padding: 16px 16px 10px; } .tool .body > p { font-size: 14px; margin: 6px 0 12px; } .tool h2 { font-size: 22px; }
+  .eq { min-height: 50px; padding: 0 16px; gap: 3px; }
+}
+@media (max-width: 620px) {
+  main > header { padding: 16px; } .steps { margin-inline: 16px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-inline: 16px; }
+  dialog.sheet { padding: 10px; }
+  .tool { grid-column: span var(--span2, 2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cell::before, .eq i, .grid .special-blackflash .hero-media > img { animation: none; } .eq i { transform: scaleY(var(--a)); }
+}
+
+/* Geek of the week, at the very bottom: picture on one side, name on the other, and the nerd glasses drop on */
+.geek { --c: #ff1632; position: relative; max-width: 1352px; margin: 44px auto 0; container-type: inline-size; }
+@media (max-width: 1400px) { .geek { margin-inline: 24px; } }
+.geek::before { inset: -40% -12%; }
+.geek-card { position: relative; display: grid; grid-template-columns: 64fr 36fr; align-items: stretch; background: #050305; border: 2px solid #ff1632; outline: 2px dashed #f4eef0; outline-offset: -11px; box-shadow: 0 0 0 6px #050305, 0 0 30px rgba(255, 22, 50, .4); }
+.geek-art { position: relative; overflow: hidden; margin: 14px 0 14px 14px; aspect-ratio: 1152 / 416; align-self: center; }
+.geek-art > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.geek-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 90%, #050305); }
+.geek-me { position: absolute; z-index: 1; left: 1%; bottom: -2%; width: 31.5%; }
+.geek-me img { display: block; width: 100%; }
+.geek-me svg { position: absolute; right: -1%; bottom: 4%; width: 37%; }
+.geek-spec { position: absolute; left: 20.9%; top: -3.5%; width: 21%; rotate: -26.5deg; animation: specs 9s cubic-bezier(.3, 0, .2, 1) infinite; }
+.geek-spec .gl { animation: glint 9s linear infinite; }
+@keyframes specs { 0%, 12% { transform: translateY(-260%); } 24% { transform: translateY(6%); } 27%, 86% { transform: none; } 98%, 100% { transform: translateY(-260%); } }
+@keyframes glint { 0%, 32% { transform: translateX(-70px); } 42%, 100% { transform: translateX(190px); } }
+.geek-text { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1.2cqw; padding: 20px 30px 20px 12px; text-align: center; }
+.geek-text h2 { margin: 0; font: 400 min(3.3cqw, 44px)/1.1 "StTitle", Impact, sans-serif; letter-spacing: .05em; color: #f4eef0; white-space: nowrap; }
+.geek-name { margin: 0; font: 400 min(7.2cqw, 96px)/1.05 "StTitle", Impact, sans-serif; letter-spacing: .04em; color: #ff4a4f; animation: geekpulse 3.2s ease-in-out infinite; }
+@keyframes geekpulse { 0%, 100% { text-shadow: 0 0 6px rgba(255, 22, 50, .45), 0 0 16px rgba(255, 22, 50, .25); } 50% { text-shadow: 0 0 12px rgba(255, 60, 80, .95), 0 0 34px rgba(255, 22, 50, .6); } }
+@media (max-width: 620px) {
+  .geek { margin: 34px 16px 0; } .geek-card { grid-template-columns: minmax(0, 1fr); } .geek-art { margin: 14px 14px 0; }
+  .geek-art::after { display: none; } .geek-text { padding: 18px 16px 26px; gap: 4px; } .geek-text h2 { font-size: 7.6cqw; } .geek-name { font-size: 17cqw; }
+}
+@media (prefers-reduced-motion: reduce) { .geek-spec, .geek-spec .gl, .geek-name { animation: none; } }

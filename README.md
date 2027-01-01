@@ -17,10 +17,9 @@ Friends: open https://claudingitup.github.io/forfriends/ and follow the steps th
 - `tools/` holds the generator. Never edit `docs/` by hand; rebuild it:
 
 ```sh
-python3 tools/build_source.py --site-url https://claudingitup.github.io/forfriends \
-  --release-root black-flash=/path/to/zips --out docs
+python3 tools/rebuild.py                            # page, text or style changes
+python3 tools/rebuild.py my-mod=/folder/with/zips   # a new mod or a new version
 ```
 
-A mod is only published when it has `"cleared": true` in `tools/mods_config.json`.
-Keep source, listing, artifact and component IDs stable. Change `contentRevision`
-whenever a mod's files change so DMM offers the update.
+**Adding a mod? Read [CLAUDE.md](CLAUDE.md) first** (and have your Claude read it). It says how the
+page has to look and lists every step. The build refuses a card that does not match.
