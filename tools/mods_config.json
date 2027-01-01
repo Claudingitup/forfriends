@@ -389,6 +389,13 @@
       "text": "Make your own hero select music mod: drop songs on heroes (one or a few each), trim them, and download one VPK for Deadlock Mod Manager. Runs in your browser (Chrome, Edge or Firefox on a computer). No songs included."
     }
   ],
+  "threads": [
+    {
+      "from": "rien",
+      "to": "valencia",
+      "knot": { "mod": "valencia", "L": [0.125, 0.5], "R": [0.915, 0.5], "from": 0.15, "to": 1.9 }
+    }
+  ],
   "geek": {
     "name": "Athurity",
     "art": "geek/geek_art.jpg",

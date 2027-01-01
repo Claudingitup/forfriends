@@ -5,9 +5,9 @@
   const play = el => el.querySelectorAll('video').forEach(v => v.play().catch(() => {}));
   const now = () => { const h = location.hash.slice(1); return ids.includes(h) ? h : null; };
   let home = null;
-  const back = () => { if (!home) return; const card = sheet.querySelector('.card'), cell = home; home = null; cell.prepend(card); play(card);
+  const back = () => { if (!home) return; const card = sheet.querySelector('.card'), cell = home; home = null; cell.append(card); play(card);
     cell.querySelector('.hit').focus({ preventScroll: true }); if (now()) history.replaceState(null, '', location.pathname + location.search); };
-  const open = id => { if (home && home.dataset.mod === id) return; if (home) { const h = home; home = null; h.prepend(sheet.querySelector('.card')); play(h); }
+  const open = id => { if (home && home.dataset.mod === id) return; if (home) { const h = home; home = null; h.append(sheet.querySelector('.card')); play(h); }
     home = document.querySelector(`.cell[data-mod="${id}"]`); const card = home.querySelector('.card'); sheet.append(card);
     if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; play(card); };
   const route = () => { const id = now(); if (id) open(id); else if (sheet.open) sheet.close(); };

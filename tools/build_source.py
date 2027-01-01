@@ -854,6 +854,28 @@ BADGE_SVG = ('<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="
              '<path d="M46 48Q50 44 54 48M21 48L14 44M79 48L86 44" fill="none" stroke="#050305" stroke-width="6" stroke-linecap="round"/></svg>')
 
 
+def threads_html(cfg, shown):
+    """One thread that runs out of one card's picture and into another's ("threads" in mods_config.json)."""
+    data = json.load(open(os.path.join(HERE, "media", "threads.json"), encoding="utf-8")) if cfg.get("threads") else {}
+    mods, links = {m["id"]: m for m in cfg["mods"]}, []
+    for link in cfg.get("threads", []):
+        ends = (link["from"], link["to"])
+        if not all(i in shown for i in ends):
+            continue
+        for i in ends:
+            video = os.path.join(HERE, "media", mods[i]["special"]["headerVideo"])
+            if i not in data or data[i]["focus"] != mods[i]["tile"]["focus"] or data[i]["video"] != hashlib.sha256(open(video, "rb").read()).hexdigest()[:16]:
+                print(f"NOTE: the header of {i} changed, so its thread is left out. Run: python3 tools/track_thread.py, then rebuild")
+                break
+        else:
+            links.append(link)
+    if not links:
+        return ""
+    used = {i: data[i] for l in links for i in (l["from"], l["to"])}
+    js = open(os.path.join(HERE, "thread.js"), encoding="utf-8").read()
+    return "<script>" + js.replace("/*LINKS*/[]", json.dumps(links, separators=(",", ":"))).replace("/*DATA*/{}", json.dumps(used, separators=(",", ":"))) + "</script>"
+
+
 def geek_html(g):
     """Geek of the week ("geek" in mods_config.json). Only the display name, never a username."""
     if not g:
@@ -904,6 +926,7 @@ def write_page(path, cfg, descriptor_url, add_link, page_mods, site_head=""):
             who += f', {len(m["links"])} versions'
         cards.append(f"""
 <div class="cell" data-mod="{e(mod['id'])}" style="--c: {e(mod.get('embedColor', '#c8182a'))}; --p: {e(tile.get('focus', mod.get('imageFocus', 'center')))}; --fs: {e(tile.get('nameSize', '15cqw'))}; --fm: {e(tile.get('nameMax', '80px'))}">
+<a class="hit" href="#{e(mod['id'])}" aria-label="Open {e(mod['title'])}"></a>
 <section class="card{(' special special-' + sp['title']['style']) if sp.get('title') else (' special' if sp else '')}" id="{e(mod['id'])}">
   {rien_frame() if (sp.get('title') or {}).get('style') == 'rien' else ''}{header}
   <div class="body">
@@ -917,7 +940,7 @@ def write_page(path, cfg, descriptor_url, add_link, page_mods, site_head=""):
     <h3>One click (DMM Nightly, or 2.4 and newer)</h3>
     <div class="btns">{btns}</div>
   </div>
-</section><a class="hit" href="#{e(mod['id'])}" aria-label="Open {e(mod['title'])}"></a></div>""")
+</section></div>""")
     # Browser tools hosted next to the source (folders under docs/ that this script never rewrites).
     bars = "".join(f'<i style="--a:{.25 + .7 * abs(math.sin(i * .71 + .71)):.2f};--b:{.25 + .7 * abs(math.sin(i * 1.37 + 1.37)):.2f};animation-duration:{1.1 + (i * 7 % 10) / 9:.2f}s"></i>'
                    for i in range(36))
@@ -1005,7 +1028,7 @@ code {{ background: #241c1f; padding: 2px 6px; border-radius: 6px; word-break: b
 </main>
 <script>
 {open(os.path.join(HERE, "grid.js"), encoding="utf-8").read()}</script>
-{"<script>" + RIEN_JS + "</script>" if has_rien else ""}</body>
+{"<script>" + RIEN_JS + "</script>" if has_rien else ""}{threads_html(cfg, [x["mod"]["id"] for x in page_mods])}</body>
 </html>
 """
     with open(path, "w", encoding="utf-8", newline="\n") as f:

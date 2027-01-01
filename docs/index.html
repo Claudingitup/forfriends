@@ -567,8 +567,10 @@ main > header img { width: 48px; height: 48px; }
   background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 62%, transparent), color-mix(in srgb, var(--c) 24%, transparent) 50%, transparent); animation: spill 8s ease-in-out infinite; }
 .cell:nth-child(even)::before { animation-delay: -4s; }
 @keyframes spill { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
-.hit { position: absolute; inset: 0; z-index: 4; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.hit:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+/* The link that opens a card lies under it: clicks fall through the whole card, except on its download button. */
+.grid [data-mod] .card { pointer-events: none; } .grid [data-mod] .btn.primary { pointer-events: auto; }
+.hit { position: absolute; inset: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.hit:focus-visible { outline: 3px solid #fff; outline-offset: 12px; }
 
 .grid .card { position: relative; display: flex; flex-direction: column; height: 100%; margin: 0; }
 .grid .hero-media { position: relative; flex: none; aspect-ratio: 1 / 1; overflow: hidden; }
@@ -655,6 +657,11 @@ body:has(.sheet[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .geek-spec, .geek-spec .gl, .geek-name { animation: none; } }
 
+/* the red thread that runs from one card into the next one (thread.js) */
+.thread { position: absolute; inset: 0; z-index: 6; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.thread path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.thread .under { stroke: #050203; stroke-linecap: butt; opacity: .55; }
+
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .small { font-size: 13px; color: #aaa; }
 .small a, .steps a:not(.btn) { color: #ff8a95; }
@@ -668,6 +675,7 @@ code { background: #241c1f; padding: 2px 6px; border-radius: 6px; word-break: br
 <div class="grid">
 
 <div class="cell" data-mod="black-flash" style="--c: #c8102e; --p: 43% 50%; --fs: 14.5cqw; --fm: 72px">
+<a class="hit" href="#black-flash" aria-label="Open Black Flash"></a>
 <section class="card special special-blackflash" id="black-flash">
   <div class="hero-media"><img src="./media/black-flash.jpg" alt="Black Flash" style="object-position: center"><div class="bf-art" aria-hidden="true"></div></div>
   <div class="body">
@@ -687,8 +695,9 @@ code { background: #241c1f; padding: 2px 6px; border-radius: 6px; word-break: br
 <a class="btn" href="deadlock-mod-manager://sources/install?url=https%3A%2F%2Fclaudingitup.github.io%2Fforfriends%2Fdmm-source.json&amp;source=metors-mods&amp;listing=black-flash&amp;artifact=black-flash-test">Install Test: 50%, 75% in the zone</a>
 <a class="btn" href="deadlock-mod-manager://sources/install?url=https%3A%2F%2Fclaudingitup.github.io%2Fforfriends%2Fdmm-source.json&amp;source=metors-mods&amp;listing=black-flash&amp;artifact=black-flash-rare-teamwipe">Install Rare ?% / Team-Wipe</a></div>
   </div>
-</section><a class="hit" href="#black-flash" aria-label="Open Black Flash"></a></div>
+</section></div>
 <div class="cell" data-mod="rin" style="--c: #2f8bff; --p: 50% 0%; --fs: 27cqw; --fm: 96px">
+<a class="hit" href="#rin" aria-label="Open Rin"></a>
 <section class="card special special-rin" id="rin">
   <div class="hero-media"><img src="./media/rin.jpg" alt="Rin" style="object-position: center 24%"><img class="hero-alt rin-alt" src="./media/rin_destroyer.jpg" alt="" aria-hidden="true" style="object-position: center 30%"></div>
   <div class="body">
@@ -702,8 +711,9 @@ code { background: #241c1f; padding: 2px 6px; border-radius: 6px; word-break: br
     <h3>One click (DMM Nightly, or 2.4 and newer)</h3>
     <div class="btns"><a class="btn" href="deadlock-mod-manager://sources/install?url=https%3A%2F%2Fclaudingitup.github.io%2Fforfriends%2Fdmm-source.json&amp;source=metors-mods&amp;listing=rin&amp;artifact=rin-drifter">Install Rin</a></div>
   </div>
-</section><a class="hit" href="#rin" aria-label="Open Rin"></a></div>
+</section></div>
 <div class="cell" data-mod="kunigami" style="--c: #ff8a2a; --p: 76% 50%; --fs: 17.5cqw; --fm: 88px">
+<a class="hit" href="#kunigami" aria-label="Open Kunigami"></a>
 <section class="card special special-kunigami" id="kunigami">
   <div class="hero-media"><video src="./media/kunigami_tg.mp4" poster="./media/kunigami_tg_poster.jpg" autoplay loop muted playsinline></video><span class="credit">Animation by TG Anims</span></div>
   <div class="body">
@@ -717,8 +727,9 @@ code { background: #241c1f; padding: 2px 6px; border-radius: 6px; word-break: br
     <h3>One click (DMM Nightly, or 2.4 and newer)</h3>
     <div class="btns"><a class="btn" href="deadlock-mod-manager://sources/install?url=https%3A%2F%2Fclaudingitup.github.io%2Fforfriends%2Fdmm-source.json&amp;source=metors-mods&amp;listing=kunigami&amp;artifact=kunigami-abrams">Install Kunigami</a></div>
   </div>
-</section><a class="hit" href="#kunigami" aria-label="Open Kunigami"></a></div>
+</section></div>
 <div class="cell" data-mod="flowery" style="--c: #ffd21f; --p: 44% 50%; --fs: 18cqw; --fm: 88px">
+<a class="hit" href="#flowery" aria-label="Open Flowery"></a>
 <section class="card special special-flowery" id="flowery">
   <div class="hero-media"><video src="./media/flowery_omega.mp4" poster="./media/flowery_omega_poster.jpg" autoplay loop muted playsinline></video></div>
   <div class="body">
@@ -732,8 +743,9 @@ code { background: #241c1f; padding: 2px 6px; border-radius: 6px; word-break: br
     <h3>One click (DMM Nightly, or 2.4 and newer)</h3>
     <div class="btns"><a class="btn" href="deadlock-mod-manager://sources/install?url=https%3A%2F%2Fclaudingitup.github.io%2Fforfriends%2Fdmm-source.json&amp;source=metors-mods&amp;listing=flowery&amp;artifact=flowery-lash">Install Flowery</a></div>
   </div>
-</section><a class="hit" href="#flowery" aria-label="Open Flowery"></a></div>
+</section></div>
 <div class="cell" data-mod="joker" style="--c: #e60012; --p: 18% 50%; --fs: 16.5cqw; --fm: 80px">
+<a class="hit" href="#joker" aria-label="Open Joker"></a>
 <section class="card special special-joker" id="joker">
   <div class="hero-media"><video src="./media/joker_eye.mp4" poster="./media/joker_eye_poster.jpg" autoplay loop muted playsinline></video></div>
   <div class="body">
@@ -747,8 +759,9 @@ code { background: #241c1f; padding: 2px 6px; border-radius: 6px; word-break: br
     <h3>One click (DMM Nightly, or 2.4 and newer)</h3>
     <div class="btns"><a class="btn" href="deadlock-mod-manager://sources/install?url=https%3A%2F%2Fclaudingitup.github.io%2Fforfriends%2Fdmm-source.json&amp;source=metors-mods&amp;listing=joker&amp;artifact=joker-paradox">Install Joker</a></div>
   </div>
-</section><a class="hit" href="#joker" aria-label="Open Joker"></a></div>
+</section></div>
 <div class="cell" data-mod="rien" style="--c: #c21a2c; --p: 52% 40%; --fs: 20cqw; --fm: 90px">
+<a class="hit" href="#rien" aria-label="Open Rien"></a>
 <section class="card special special-rien" id="rien">
   <div class="ri-frame" aria-hidden="true"><svg class="ri-calm" viewBox="0 0 1160 1160" preserveAspectRatio="xMidYMin slice"><g id="ri-web"><path stroke-width="1.2" d="M705 169L2080 158M676 234L1831 998M531 233L-334 1359M515 204L-747 869M460 187L-905 380M522 101L-387 -976M528 54L-36 -1197M622 98L1330 -1129M631 123L1684 -846M719 262L663 322M563 370L498 320M402 264L416 193M403 158L402 79M402 79L445 10M445 10L497 -15M497 -15L573 -32M573 -32L614 -21M614 -21L663 27M663 27L734 28M755 110L772 168M867 168L889 267M889 267L835 339M835 339L707 401M707 401L688 463M558 435L426 453M426 453L397 409M397 409L281 328M281 328L278 213M278 213L311 152M311 152L328 42M328 42L376 -72M376 -72L444 -132M444 -132L571 -90M639 -162L743 -112M786 -20L837 82M1038 166L943 284M959 421L802 575M802 575L713 531M713 531L545 585M545 585L374 549M374 549L321 507M158 230L150 141M150 141L231 -8M342 -112L400 -229M655 -253L786 -187M786 -187L873 -99M873 -99L980 33M1180 165L1052 318M1052 318L985 438M297 690L279 561M142 401L53 245M27 132L88 -80M254 -216L357 -324M357 -324L561 -386M561 -386L668 -325M668 -325L891 -368M891 -368L1012 -227M1103 -9L1180 165M1207 367L1156 551M1156 551L973 887M973 887L822 827M528 789L190 887M-39 258L-126 122M139 -353L279 -498M279 -498L552 -626M719 -617L933 -441M1223 -50L1207 165M1535 163L1387 423M960 865L848 899M848 899L496 1173M496 1173L205 859M-141 550L-210 282M-210 282L-399 103M-399 103L-333 -295M-333 -295L-25 -547M-25 -547L221 -626M221 -626L545 -827M545 -827L737 -718M737 -718L984 -530M984 -530L1278 -472M1398 -110L1535 163M1576 162L1553 475M1517 790L1173 1253M1173 1253L933 1129M-498 737L-673 347M-469 -364L-135 -677M-135 -677L180 -718M180 -718L538 -1035M538 -1035L768 -892M768 -892L1129 -782M1129 -782L1427 -609M1767 -236L1576 162"/><path stroke-width="2.4" d="M640 279L1301 1486M570 292L455 1665M518 138L-757 -510M578 102L527 -1329M601 49L842 -1307M746 222L719 262M650 362L563 370M450 339L402 264M416 193L403 158M734 28L755 110M571 -90L639 -162M837 82L867 168M252 343L158 230M231 -8L342 -112M565 -259L655 -253M980 33L1038 166M985 438L858 678M776 702L534 724M534 724L297 690M53 245L27 132M88 -80L254 -216M1012 -227L1103 -9M1207 165L1207 367M822 827L528 789M190 887L165 709M-47 -149L139 -353M552 -626L719 -617M933 -441L1047 -260M1047 -260L1223 -50M1337 672L960 865M205 859L85 813M1278 -472L1398 -110M933 1129L495 1184M495 1184L23 1196M23 1196L-82 1031M-82 1031L-498 737M-673 347L-663 85M1427 -609L1767 -236"/><path stroke-width="6" d="M689 204L2011 619M617 271L1098 1578M521 279L-136 1488M458 162L-917 68M670 139L1999 -315"/></g></svg><svg class="ri-red" viewBox="0 0 1160 1160" preserveAspectRatio="xMidYMin slice"><use href="#ri-web"/></svg></div><div class="hero-media"><video src="./media/rien_select.mp4" poster="./media/rien_select_poster.jpg" autoplay loop muted playsinline></video></div>
   <div class="body">
@@ -762,8 +775,9 @@ code { background: #241c1f; padding: 2px 6px; border-radius: 6px; word-break: br
     <h3>One click (DMM Nightly, or 2.4 and newer)</h3>
     <div class="btns"><a class="btn" href="deadlock-mod-manager://sources/install?url=https%3A%2F%2Fclaudingitup.github.io%2Fforfriends%2Fdmm-source.json&amp;source=metors-mods&amp;listing=rien&amp;artifact=rien-yamato">Install Rien</a></div>
   </div>
-</section><a class="hit" href="#rien" aria-label="Open Rien"></a></div>
+</section></div>
 <div class="cell" data-mod="valencia" style="--c: #c41b17; --p: 47% 40%; --fs: 17cqw; --fm: 84px">
+<a class="hit" href="#valencia" aria-label="Open Valencia"></a>
 <section class="card special special-valencia" id="valencia">
   <div class="hero-media"><video src="./media/valencia_select.mp4" poster="./media/valencia_select_poster.jpg" autoplay loop muted playsinline></video></div>
   <div class="body">
@@ -777,7 +791,7 @@ code { background: #241c1f; padding: 2px 6px; border-radius: 6px; word-break: br
     <h3>One click (DMM Nightly, or 2.4 and newer)</h3>
     <div class="btns"><a class="btn" href="deadlock-mod-manager://sources/install?url=https%3A%2F%2Fclaudingitup.github.io%2Fforfriends%2Fdmm-source.json&amp;source=metors-mods&amp;listing=valencia&amp;artifact=valencia-krill">Install Valencia</a></div>
   </div>
-</section><a class="hit" href="#valencia" aria-label="Open Valencia"></a></div>
+</section></div>
 
 <div class="cell tool" style="--span: 1; --span2: 1"><section class="card" id="tool-hero-themes">
   <div class="body">
@@ -812,9 +826,9 @@ code { background: #241c1f; padding: 2px 6px; border-radius: 6px; word-break: br
   const play = el => el.querySelectorAll('video').forEach(v => v.play().catch(() => {}));
   const now = () => { const h = location.hash.slice(1); return ids.includes(h) ? h : null; };
   let home = null;
-  const back = () => { if (!home) return; const card = sheet.querySelector('.card'), cell = home; home = null; cell.prepend(card); play(card);
+  const back = () => { if (!home) return; const card = sheet.querySelector('.card'), cell = home; home = null; cell.append(card); play(card);
     cell.querySelector('.hit').focus({ preventScroll: true }); if (now()) history.replaceState(null, '', location.pathname + location.search); };
-  const open = id => { if (home && home.dataset.mod === id) return; if (home) { const h = home; home = null; h.prepend(sheet.querySelector('.card')); play(h); }
+  const open = id => { if (home && home.dataset.mod === id) return; if (home) { const h = home; home = null; h.append(sheet.querySelector('.card')); play(h); }
     home = document.querySelector(`.cell[data-mod="${id}"]`); const card = home.querySelector('.card'); sheet.append(card);
     if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; play(card); };
   const route = () => { const id = now(); if (id) open(id); else if (sheet.open) sheet.close(); };
@@ -861,6 +875,57 @@ code { background: #241c1f; padding: 2px 6px; border-radius: 6px; word-break: br
   let seen = false, id = 0;
   const loop = () => { draw(video.currentTime); id = seen ? requestAnimationFrame(loop) : 0; };
   new IntersectionObserver(l => { seen = l[l.length - 1].isIntersecting; if (seen && !id) id = requestAnimationFrame(loop); }).observe(card);
+})();
+</script><script>(() => {
+  // One thread through two cards. Both header videos have a red thread in them; this draws the piece between the pictures,
+  // starting and ending exactly where the thread is in each video at that moment (heights measured by track_thread.py).
+  const LINKS = [{"from":"rien","to":"valencia","knot":{"mod":"valencia","L":[0.125,0.5],"R":[0.915,0.5],"from":0.15,"to":1.9}}], DATA = {"rien":{"video":"70eae0f68e1e83b4","focus":"52% 40%","fps":20,"L":[[489,490,491,491,493,493,494,495,496,496,498,498,499,501,501,502,504,505,506,507,508,510,510,511,513,514,515,516,517,519,519,520,522,522,524,525,525,525,526,527,528,528,528,528,529,530,530,530,530,530,530,530,529,528,528,528,527,526,525,524,523,522,521,520,519,517,516,514,513,512,509,508,506,504,503,501,500,497,495,494,491,490,489,487,485,483,481,480,478,478,475,475,472,472,470,469,468,467,466,465,465,464,460,451,476,469,450,459,470,461,455,463,466,460,459,464,463,460,462,464,463,463,465,466,466,466,467,467,467,469,469,469,471,472,472,472,473,474,475,475,476,476,477,477,478,479,480,480,481,482,482,483,484,485,485,485,486,487,488,488],[-27,-26,-28,-26,-25,-25,-27,-25,-27,-27,-24,-24,-24,-22,-22,-21,-21,-21,-20,-20,-20,-19,-19,-18,-16,-15,-14,-13,-13,-11,-11,-10,-10,-10,-9,-9,-8,-2,-2,-2,-1,0,0,2,3,4,5,5,6,6,7,8,9,11,11,13,14,15,15,17,17,18,18,19,19,21,21,21,21,22,23,24,25,25,25,25,26,26,27,28,28,28,28,26,26,26,26,26,26,24,26,23,26,24,24,24,24,22,20,20,19,19,19,19,14,26,12,8,12,18,8,1,14,8,1,4,5,4,1,1,1,0,0,-1,-2,-2,-4,-4,-6,-8,-9,-9,-11,-12,-14,-14,-15,-16,-17,-18,-19,-19,-19,-18,-17,-17,-17,-22,-23,-23,-23,-25,-25,-25,-25,-26,-26,-26,-26,-26]],"R":[[484,481,478,474,472,469,466,463,460,457,454,451,451,448,445,443,442,439,438,436,435,433,432,431,430,429,429,428,427,427,427,426,426,426,426,427,427,428,429,429,430,432,432,434,435,436,438,439,441,442,444,445,447,448,450,453,454,456,457,460,461,463,466,468,469,472,473,475,478,479,481,484,486,487,490,492,493,496,498,500,502,504,506,508,510,512,514,516,518,520,522,524,525,528,529,531,533,534,537,538,540,542,538,540,562,547,537,553,560,549,549,559,558,553,557,561,559,558,561,561,560,560,562,561,559,560,560,559,558,558,556,556,554,553,551,550,548,547,544,542,541,538,536,534,531,529,526,523,520,517,514,511,509,505,502,499,496,493,490,487],[4,4,4,3,1,1,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-2,-4,-4,-5,-5,-5,-5,-6,-6,-6,-6,-7,-7,-9,-9,-9,-9,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-11,-10,-11,-11,-11,-11,-11,-11,-10,-10,-10,-10,-10,-10,-9,-9,-9,-9,-9,-9,-9,-9,-8,-8,-8,-7,-7,-7,-6,-4,-4,-3,-2,-2,-2,-2,-2,-1,0,0,0,1,1,2,2,2,3,5,5,5,5,5,7,7,8,9,9,5,16,7,5,7,14,7,2,14,11,4,9,11,9,8,9,11,9,9,9,9,9,9,9,10,11,11,11,11,11,11,10,10,10,10,9,9,9,9,9,9,9,9,9,9,8,8,8,8,7,5,5,5,5,5,4]],"poster":{"L":[466,-4],"R":[560,9]}},"valencia":{"video":"6b2e7069c837f277","focus":"47% 40%","fps":20,"L":[[419,418,417,416,414,413,412,410,409,408,406,405,404,403,401,400,399,397,396,395,393,392,391,390,388,387,386,384,383,382,380,379,378,377,375,374,373,371,370,369,367,366,365,364,373,403,419,439,439,439,439,440,440,440,441,441,441,441,441,441,440,440,439,439,439,437,436,436,434,433,432,430,429,427,426,425,423,421,420,417,416,414,412,409,408,404,403,400,398,395,393,389,388,385,383,380,378,374,372,369,368,364,363,360,358,356,354,351,350,347,347,344,343,341,340,339,339,338,337,336,336,336,336,336,336,337,339,341,342,345,347,351,353,357,360,364,367,371,374,378,381,386,388,392,394,399,400,404,406,409,411,414,416,418,419,422,422,423,424,424,424,423,422,422,420,419,417,417,416,415,415,415,415,416,416,416,416,416,416,416,416,416,416,416,416,416,416,416,416,415,415,415,415,415,415,416,416,417,417,419,420,422,422,425,425,428,428,430,431,433,433,436,436,436,437,439,439,439,439,438,438,436,436,435,434,433,433,431,430,430,428,427,427,426,425,425,425,423,422,421],[-25,-25,-24,-23,-23,-22,-22,-21,-20,-20,-19,-19,-18,-17,-17,-16,-16,-15,-14,-14,-13,-13,-12,-11,-11,-10,-10,-9,-8,-8,-7,-7,-6,-5,-5,-4,-4,-3,-2,-2,-1,-1,-1,-1,-2,-18,-28,-40,-43,-43,-43,-49,-49,-51,-52,-55,-56,-56,-56,-58,-58,-59,-59,-59,-57,-58,-56,-56,-56,-56,-55,-55,-54,-54,-54,-52,-52,-51,-50,-50,-49,-49,-49,-49,-47,-45,-45,-44,-41,-39,-39,-37,-35,-34,-34,-34,-29,-28,-28,-27,-23,-23,-21,-20,-19,-18,-16,-13,-10,-9,-9,-7,-6,-5,-4,-2,-2,0,2,2,2,4,6,6,6,6,8,8,8,8,8,7,6,5,3,1,0,0,-3,-4,-5,-7,-8,-11,-13,-13,-14,-14,-16,-17,-18,-19,-19,-20,-21,-21,-21,-22,-24,-24,-24,-24,-24,-25,-25,-26,-26,-26,-26,-26,-25,-25,-27,-27,-27,-28,-28,-28,-28,-28,-28,-28,-28,-28,-30,-30,-30,-30,-29,-28,-28,-28,-28,-28,-28,-30,-30,-31,-30,-30,-32,-33,-34,-34,-34,-34,-35,-35,-36,-37,-37,-38,-38,-39,-39,-41,-41,-41,-40,-40,-39,-38,-37,-36,-35,-34,-33,-33,-30,-29,-28,-28,-28,-28,-28,-28,-28,-27,-26,-26]],"R":[[606,603,600,597,594,591,587,584,581,578,575,572,569,565,562,559,556,553,550,546,543,540,537,534,531,528,524,521,518,515,512,509,505,502,499,496,493,490,487,483,480,477,474,471,482,500,507,516,517,517,517,519,519,520,520,521,522,523,525,526,527,529,530,533,534,537,539,541,543,547,548,552,554,559,561,566,569,574,576,581,584,589,592,596,599,603,605,610,612,616,617,621,623,626,628,631,632,634,635,637,638,639,639,640,640,640,640,640,640,639,639,636,636,634,633,631,629,627,625,621,620,616,614,610,609,605,604,601,600,597,596,594,592,590,589,586,586,583,583,580,578,576,575,572,570,567,564,561,559,555,553,547,545,539,537,531,528,522,519,513,510,504,502,497,494,491,489,486,484,482,481,479,478,477,476,475,475,475,474,474,474,475,475,475,475,477,477,478,479,481,483,484,485,489,490,493,495,499,500,506,508,514,517,523,527,533,537,545,549,556,560,568,572,578,582,589,592,597,600,603,606,608,610,612,612,614,615,616,616,617,617,617,618,618,618,619,619,616,613,610],[16,15,15,14,14,13,13,12,12,11,11,10,10,9,9,8,8,7,6,6,5,5,4,4,3,3,2,2,1,1,0,0,-1,-1,-2,-3,-3,-4,-4,-5,-5,-6,-6,-6,-5,-4,-4,-5,-8,-9,-9,-10,-10,-13,-15,-17,-17,-18,-18,-19,-19,-19,-20,-21,-21,-21,-22,-21,-21,-22,-22,-22,-22,-22,-21,-20,-20,-20,-19,-19,-19,-18,-17,-16,-15,-14,-13,-12,-9,-9,-8,-6,-5,-3,-2,0,1,4,6,8,8,11,12,14,15,16,17,19,21,24,26,26,28,30,32,33,34,36,37,38,39,40,41,42,42,42,42,42,44,45,45,44,44,43,43,45,45,45,45,45,45,44,42,43,43,39,39,39,39,38,37,36,34,33,29,29,26,25,25,18,16,15,15,14,10,9,8,4,2,1,-1,-2,-3,-3,-6,-8,-9,-11,-13,-14,-14,-17,-18,-19,-19,-20,-20,-23,-23,-25,-26,-26,-26,-27,-27,-27,-28,-30,-32,-32,-32,-32,-33,-33,-35,-36,-36,-36,-35,-34,-33,-32,-29,-28,-28,-27,-24,-23,-20,-19,-15,-12,-10,-7,-5,-2,0,3,4,8,8,11,14,14,16,16,17,17,17,16]],"poster":{"L":[415,-25],"R":[479,-4]}}}, NS = 'http://www.w3.org/2000/svg';
+  const grid = document.querySelector('.grid'), ease = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+  LINKS.forEach((link, n) => {
+    const ends = [link.from, link.to].map(id => { const card = document.getElementById(id); return card && { id, card, d: DATA[id], media: card.querySelector('.hero-media'), video: card.querySelector('.hero-media video') }; });
+    if (!grid || ends.some(x => !x || !x.video)) return;
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'thread'); svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = `<defs><linearGradient id="thread${n}" gradientUnits="userSpaceOnUse"><stop/><stop offset="1" stop-color="#cc0d1b"/></linearGradient></defs><path class="under"/><path stroke="url(#thread${n})"/>`;
+    grid.append(svg);
+    const grad = svg.querySelector('linearGradient'), paths = svg.querySelectorAll('path');
+    // The thread at one side of a picture: where it is, how steep it is, and how wide.
+    const at = (end, side, o) => {
+      const { d, video, media } = end, t = video.currentTime, box = media.getBoundingClientRect(), pic = video.getBoundingClientRect(), [ys, ms] = d[side];
+      let y, m;
+      if (!video.played.length) { y = d.poster[side][0]; m = d.poster[side][1]; }
+      else { const i = t * d.fps, a = Math.floor(i) % ys.length, b = (a + 1) % ys.length, f = i - Math.floor(i); y = ys[a] + (ys[b] - ys[a]) * f; m = ms[a] + (ms[b] - ms[a]) * f; }
+      y /= 1000; m /= 100;
+      const sign = side === 'L' ? 1 : -1, p = { x: (side === 'L' ? box.left : box.right) - o.left, y: pic.top + y * pic.height - o.top, m, w: box.height * .009, in: sign * 2 };
+      const k = link.knot;                             // while the picture shows an emblem instead of the thread, tie the thread to it
+      if (k && k.mod === end.id && video.played.length) { const u = ease((t - k.from) / .3) * (1 - ease((t - k.to + .25) / .25));
+        p.x += u * (pic.left + k[side][0] * pic.width - o.left - p.x); p.y += u * (pic.top + k[side][1] * pic.height - o.top - p.y); p.m *= 1 - u; }
+      return p;
+    };
+    const draw = () => {
+      const home = ends.every(x => grid.contains(x.card)); svg.style.display = home ? '' : 'none'; if (!home) return;
+      const o = grid.getBoundingClientRect(), a = ends[0].media.getBoundingClientRect(), b = ends[1].media.getBoundingClientRect();
+      const row = Math.abs(a.top - b.top) < a.height / 2, side = row ? b.left > a.left : b.left > a.left + 4;
+      const p = at(ends[0], side ? 'R' : 'L', o), q = at(ends[1], side ? 'L' : 'R', o);
+      let d = `M${p.x} ${p.y}`;
+      if (row) { const w = (q.x - p.x) * .5; d += `C${p.x + w} ${p.y + w * p.m} ${q.x - w} ${q.y - w * q.m} ${q.x} ${q.y}`; }
+      else {                                           // the next card is a row further down: the thread hangs down between the two columns
+        const x = (p.x + (side ? b.left : b.right) - o.left) / 2, h = q.y - p.y, r = Math.min(34, h / 5), T = ends[0].video.currentTime * Math.PI / 4;
+        const sway = f => 2.5 * Math.sin(T + f * 7), x1 = x + sway(0), x2 = x + sway(.5), x3 = x + sway(1), y1 = p.y + r, y2 = p.y + h / 2, y3 = q.y - r, v = (y2 - y1) * .4;
+        d += `C${x1} ${p.y + (x1 - p.x) * p.m} ${x1} ${p.y + r * .3} ${x1} ${y1}C${x1} ${y1 + v} ${x2} ${y2 - v} ${x2} ${y2}C${x2} ${y2 + v} ${x3} ${y3 - v} ${x3} ${y3}C${x3} ${q.y - r * .3} ${x3} ${q.y - (q.x - x3) * q.m} ${q.x} ${q.y}`;
+      }
+      const all = `M${p.x + p.in} ${p.y + p.in * p.m}L` + d.slice(1) + `L${q.x + q.in} ${q.y + q.in * q.m}`; // a little way into both pictures, so no gap can show
+      const k = +getComputedStyle(ends[0].card).getPropertyValue('--k') || 0;
+      grad.firstChild.setAttribute('stop-color', `rgb(${172 + 40 * k} ${2 + 10 * k} ${6 + 6 * k})`);
+      for (const [key, v] of Object.entries({ x1: p.x, y1: p.y, x2: q.x, y2: q.y })) grad.setAttribute(key, v);
+      paths.forEach((e, i) => { e.setAttribute('d', i ? all : d); e.setAttribute('stroke-width', p.w + (i ? 0 : 3)); });
+    };
+    let seen = false, id = 0;
+    const loop = () => { draw(); id = seen ? requestAnimationFrame(loop) : 0; };
+    draw();
+    const eye = new IntersectionObserver(l => { l.forEach(x => { x.target.onScreen = x.isIntersecting; }); seen = ends.some(x => x.media.onScreen); if (seen && !id) id = requestAnimationFrame(loop); });
+    ends.forEach(x => eye.observe(x.media)); addEventListener('resize', draw);
+  });
 })();
 </script></body>
 </html>

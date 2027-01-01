@@ -12,8 +12,10 @@ main > header img { width: 48px; height: 48px; }
   background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 62%, transparent), color-mix(in srgb, var(--c) 24%, transparent) 50%, transparent); animation: spill 8s ease-in-out infinite; }
 .cell:nth-child(even)::before { animation-delay: -4s; }
 @keyframes spill { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
-.hit { position: absolute; inset: 0; z-index: 4; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.hit:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+/* The link that opens a card lies under it: clicks fall through the whole card, except on its download button. */
+.grid [data-mod] .card { pointer-events: none; } .grid [data-mod] .btn.primary { pointer-events: auto; }
+.hit { position: absolute; inset: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.hit:focus-visible { outline: 3px solid #fff; outline-offset: 12px; }
 
 .grid .card { position: relative; display: flex; flex-direction: column; height: 100%; margin: 0; }
 .grid .hero-media { position: relative; flex: none; aspect-ratio: 1 / 1; overflow: hidden; }
@@ -99,3 +101,8 @@ body:has(.sheet[open]) { overflow: hidden; }
   .geek-art::after { display: none; } .geek-text { padding: 18px 16px 26px; gap: 4px; } .geek-text h2 { font-size: 7.6cqw; } .geek-name { font-size: 17cqw; }
 }
 @media (prefers-reduced-motion: reduce) { .geek-spec, .geek-spec .gl, .geek-name { animation: none; } }
+
+/* the red thread that runs from one card into the next one (thread.js) */
+.thread { position: absolute; inset: 0; z-index: 6; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.thread path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.thread .under { stroke: #050203; stroke-linecap: butt; opacity: .55; }

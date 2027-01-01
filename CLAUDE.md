@@ -72,6 +72,14 @@ Change `version`, `id`, `contentRevision`, `filesDir` and `changelog` in its `re
 Mod Manager offers the update only when `contentRevision` changes. Never change a mod's `id`, its
 `artifactId` or the `sourceId`: installed copies would lose their updates.
 
+## The thread between two cards
+
+Rien's red thread runs out of his picture and into Valencia's (`"threads"` in `tools/mods_config.json`,
+drawn by `tools/thread.js`). It follows the thread inside both header videos, so after a change to one of
+those headers, or to its tile `focus`, run `python3 tools/track_thread.py` (needs ffmpeg and numpy) and
+then `python3 tools/rebuild.py`. Until then the build leaves the thread out and says so. Keep the two cards
+next to each other, and add new mods after them.
+
 ## Geek of the week
 
 The card at the very bottom, `"geek"` in `tools/mods_config.json`. The page's owner picks who it is;
