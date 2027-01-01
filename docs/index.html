@@ -7,12 +7,12 @@
 <title>For friends</title>
 <meta property="og:site_name" content="Deadlock mods">
 <meta property="og:title" content="For friends">
-<meta property="og:description" content="Deadlock mods for friends: Black Flash, Rin, Kunigami, Flowery, Joker.">
+<meta property="og:description" content="Deadlock mods for friends: Black Flash, Rin, Kunigami, Flowery, Joker, Rien.">
 <meta property="og:url" content="https://claudingitup.github.io/forfriends/">
-<meta property="og:image" content="https://claudingitup.github.io/forfriends/media/embed_joker.jpg?v=ad84d33f">
+<meta property="og:image" content="https://claudingitup.github.io/forfriends/media/embed_rien.jpg?v=28ecb74d">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#e8543a">
-<script id="discord:component-embed" type="application/json">{"component":{"type":17,"accent_color":15225914,"components":[{"type":10,"content":"## [For friends](https://claudingitup.github.io/forfriends/)\nDeadlock mods for friends: Black Flash, Rin, Kunigami, Flowery, Joker."},{"type":12,"items":[{"media":{"url":"https://claudingitup.github.io/forfriends/media/embed_black-flash.jpg?v=be6bf9c7"},"description":"Black Flash"},{"media":{"url":"https://claudingitup.github.io/forfriends/media/embed_rin.jpg?v=1bfe6e32"},"description":"Rin"},{"media":{"url":"https://claudingitup.github.io/forfriends/media/embed_kunigami.jpg?v=031964e3"},"description":"Kunigami"},{"media":{"url":"https://claudingitup.github.io/forfriends/media/embed_flowery.jpg?v=e4d75bba"},"description":"Flowery"},{"media":{"url":"https://claudingitup.github.io/forfriends/media/embed_joker.jpg?v=ad84d33f"},"description":"Joker"}]},{"type":1,"components":[{"type":2,"style":5,"label":"Black Flash","url":"https://claudingitup.github.io/forfriends/#black-flash"},{"type":2,"style":5,"label":"Rin","url":"https://claudingitup.github.io/forfriends/#rin"},{"type":2,"style":5,"label":"Kunigami","url":"https://claudingitup.github.io/forfriends/#kunigami"},{"type":2,"style":5,"label":"Flowery","url":"https://claudingitup.github.io/forfriends/#flowery"},{"type":2,"style":5,"label":"Joker","url":"https://claudingitup.github.io/forfriends/#joker"}]}]}}</script>
+<script id="discord:component-embed" type="application/json">{"component":{"type":17,"accent_color":15225914,"components":[{"type":10,"content":"## [For friends](https://claudingitup.github.io/forfriends/)\nDeadlock mods for friends: Black Flash, Rin, Kunigami, Flowery, Joker, Rien."},{"type":12,"items":[{"media":{"url":"https://claudingitup.github.io/forfriends/media/embed_black-flash.jpg?v=be6bf9c7"},"description":"Black Flash"},{"media":{"url":"https://claudingitup.github.io/forfriends/media/embed_rin.jpg?v=1bfe6e32"},"description":"Rin"},{"media":{"url":"https://claudingitup.github.io/forfriends/media/embed_kunigami.jpg?v=031964e3"},"description":"Kunigami"},{"media":{"url":"https://claudingitup.github.io/forfriends/media/embed_flowery.jpg?v=e4d75bba"},"description":"Flowery"},{"media":{"url":"https://claudingitup.github.io/forfriends/media/embed_joker.jpg?v=ad84d33f"},"description":"Joker"},{"media":{"url":"https://claudingitup.github.io/forfriends/media/embed_rien.jpg?v=28ecb74d"},"description":"Rien"}]},{"type":1,"components":[{"type":2,"style":5,"label":"Black Flash","url":"https://claudingitup.github.io/forfriends/#black-flash"},{"type":2,"style":5,"label":"Rin","url":"https://claudingitup.github.io/forfriends/#rin"},{"type":2,"style":5,"label":"Kunigami","url":"https://claudingitup.github.io/forfriends/#kunigami"},{"type":2,"style":5,"label":"Flowery","url":"https://claudingitup.github.io/forfriends/#flowery"},{"type":2,"style":5,"label":"Joker","url":"https://claudingitup.github.io/forfriends/#joker"}]},{"type":1,"components":[{"type":2,"style":5,"label":"Rien","url":"https://claudingitup.github.io/forfriends/#rien"}]}]}}</script>
 <link rel="icon" href="./media/icon.png">
 <style>
 :root { color-scheme: dark; }
@@ -502,6 +502,38 @@ h3 { font-size: 15px; margin: 16px 0 4px; color: #f2c4c8; }
   .fw-gold { opacity: 0; } .fw-g { opacity: var(--o); transform: translateX(var(--x)); } .fw-go { opacity: 1; }
 }
 
+/* Rien (Limbus Company): the ink look of his hero select. Calm = black, ice white, one red thread.
+   While he smiles in the video (--k goes 0 -> 1, set by RIEN_JS) the web behind the card shoots out in red. */
+.card.special-rien { --k: 0; --r: 0%; position: relative; overflow: visible; border: 0; border-radius: 2px;
+  background: linear-gradient(180deg, rgba(6, 8, 15, .2) 40%, rgba(5, 6, 12, .62) 60%, rgba(3, 3, 7, .8));
+  box-shadow: 0 0 0 2px color-mix(in srgb, #ff2b36 calc(var(--k) * 100%), #aebdd1), 0 0 0 7px #020206, 0 0 calc(var(--k) * 46px) 7px rgba(214, 24, 40, calc(var(--k) * .55)); }
+.card.special-rien .hero-media { overflow: hidden; }
+.card.special-rien .hero-media::after { content: ""; position: absolute; inset: auto 0 0; height: 26%; background: linear-gradient(transparent, #06070d); pointer-events: none; }
+.card.special-rien .body { position: relative; isolation: isolate; }
+.card.special-rien .body::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 110px; background: linear-gradient(#06070d, transparent); }
+.ri-frame { position: absolute; z-index: -1; inset: -70px max(-170px, calc((100% - 100vw) / 2 + 10px)); overflow: hidden; pointer-events: none;
+  --f: min(110px, 9%); -webkit-mask: linear-gradient(90deg, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent), linear-gradient(transparent, #000 60px, #000 calc(100% - 60px), transparent); -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent), linear-gradient(transparent, #000 60px, #000 calc(100% - 60px), transparent); mask-composite: intersect; }
+.ri-frame svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; }
+.ri-calm { stroke: #8d9bb4; opacity: .3; -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent); mask-image: radial-gradient(closest-side, #000 72%, transparent); }
+.ri-red { stroke: #e0202f; opacity: calc(var(--k) * .95); clip-path: circle(var(--r) at 50% 14%); }
+.card h2.st-rien { margin: -34px -20px 0; line-height: 0; }
+.st-rien svg { display: block; width: 100%; height: clamp(136px, 26vw, 212px); overflow: hidden; }
+.ri-name { fill: #ffeed8; }
+.ri-shard { fill: #fff; filter: drop-shadow(0 0 5px #5f9bff) drop-shadow(0 0 9px #3a6fd8); }
+.ri-thread { fill: color-mix(in srgb, #ff3431 calc(var(--k) * 100%), #cf1a25); }
+.ri-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; margin: 8px 0 10px; }
+.ri-tags span { background: #d4313a; color: #ffeed8; font: 800 13px/1 Inter, system-ui, "Segoe UI", sans-serif; letter-spacing: .05em; text-transform: uppercase; padding: 6px 10px; }
+.ri-tags span:nth-child(1) { rotate: -1.7deg; } .ri-tags span:nth-child(2) { rotate: 1.2deg; } .ri-tags span:nth-child(3) { rotate: -.9deg; }
+.card.special-rien .st-ver { color: #aebdd1; margin: 0 0 10px; }
+.card.special-rien h3 { color: #d9b56a; }
+.card.special-rien .btn { border-radius: 0; background: #05060b; border: 1px solid #aebdd1; color: #e8eef7; }
+.card.special-rien .btn:hover { background: #1a1f2c; }
+.card.special-rien .btn.primary { background: color-mix(in srgb, #d4202c calc(var(--k) * 100%), #c3d2e6); color: color-mix(in srgb, #fff calc(var(--k) * 100%), #05060b);
+  border-color: transparent; box-shadow: -6px 0 0 #d4202c; margin-left: 6px; }
+.card.special-rien .btn.primary:hover { background: #fff; color: #05060b; }
+@media (max-width: 600px) { .ri-tags span { font-size: 10.5px; padding: 5px 7px; } .ri-tags { gap: 5px 6px; } .card h2.st-rien { margin-top: -18px; } }
+
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .small { font-size: 13px; color: #aaa; }
 .small a, .steps a:not(.btn) { color: #ff8a95; }
@@ -593,6 +625,19 @@ code { background: #241c1f; padding: 2px 6px; border-radius: 6px; word-break: br
     <div class="btns"><a class="btn" href="deadlock-mod-manager://sources/install?url=https%3A%2F%2Fclaudingitup.github.io%2Fforfriends%2Fdmm-source.json&amp;source=metors-mods&amp;listing=joker&amp;artifact=joker-paradox">Install Joker</a></div>
   </div>
 </section>
+<section class="card special special-rien" id="rien">
+  <div class="ri-frame" aria-hidden="true"><svg class="ri-calm" viewBox="0 0 1160 1160" preserveAspectRatio="xMidYMin slice"><g id="ri-web"><path stroke-width="1.2" d="M705 169L2080 158M676 234L1831 998M531 233L-334 1359M515 204L-747 869M460 187L-905 380M522 101L-387 -976M528 54L-36 -1197M622 98L1330 -1129M631 123L1684 -846M719 262L663 322M563 370L498 320M402 264L416 193M403 158L402 79M402 79L445 10M445 10L497 -15M497 -15L573 -32M573 -32L614 -21M614 -21L663 27M663 27L734 28M755 110L772 168M867 168L889 267M889 267L835 339M835 339L707 401M707 401L688 463M558 435L426 453M426 453L397 409M397 409L281 328M281 328L278 213M278 213L311 152M311 152L328 42M328 42L376 -72M376 -72L444 -132M444 -132L571 -90M639 -162L743 -112M786 -20L837 82M1038 166L943 284M959 421L802 575M802 575L713 531M713 531L545 585M545 585L374 549M374 549L321 507M158 230L150 141M150 141L231 -8M342 -112L400 -229M655 -253L786 -187M786 -187L873 -99M873 -99L980 33M1180 165L1052 318M1052 318L985 438M297 690L279 561M142 401L53 245M27 132L88 -80M254 -216L357 -324M357 -324L561 -386M561 -386L668 -325M668 -325L891 -368M891 -368L1012 -227M1103 -9L1180 165M1207 367L1156 551M1156 551L973 887M973 887L822 827M528 789L190 887M-39 258L-126 122M139 -353L279 -498M279 -498L552 -626M719 -617L933 -441M1223 -50L1207 165M1535 163L1387 423M960 865L848 899M848 899L496 1173M496 1173L205 859M-141 550L-210 282M-210 282L-399 103M-399 103L-333 -295M-333 -295L-25 -547M-25 -547L221 -626M221 -626L545 -827M545 -827L737 -718M737 -718L984 -530M984 -530L1278 -472M1398 -110L1535 163M1576 162L1553 475M1517 790L1173 1253M1173 1253L933 1129M-498 737L-673 347M-469 -364L-135 -677M-135 -677L180 -718M180 -718L538 -1035M538 -1035L768 -892M768 -892L1129 -782M1129 -782L1427 -609M1767 -236L1576 162"/><path stroke-width="2.4" d="M640 279L1301 1486M570 292L455 1665M518 138L-757 -510M578 102L527 -1329M601 49L842 -1307M746 222L719 262M650 362L563 370M450 339L402 264M416 193L403 158M734 28L755 110M571 -90L639 -162M837 82L867 168M252 343L158 230M231 -8L342 -112M565 -259L655 -253M980 33L1038 166M985 438L858 678M776 702L534 724M534 724L297 690M53 245L27 132M88 -80L254 -216M1012 -227L1103 -9M1207 165L1207 367M822 827L528 789M190 887L165 709M-47 -149L139 -353M552 -626L719 -617M933 -441L1047 -260M1047 -260L1223 -50M1337 672L960 865M205 859L85 813M1278 -472L1398 -110M933 1129L495 1184M495 1184L23 1196M23 1196L-82 1031M-82 1031L-498 737M-673 347L-663 85M1427 -609L1767 -236"/><path stroke-width="6" d="M689 204L2011 619M617 271L1098 1578M521 279L-136 1488M458 162L-917 68M670 139L1999 -315"/></g></svg><svg class="ri-red" viewBox="0 0 1160 1160" preserveAspectRatio="xMidYMin slice"><use href="#ri-web"/></svg></div><div class="hero-media"><video src="./media/rien_select.mp4" poster="./media/rien_select_poster.jpg" autoplay loop muted playsinline></video></div>
+  <div class="body">
+    <h2 class="st st-rien" aria-label="RIEN" data-smile="5.18,7.6"><svg viewBox="0 0 820 212" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="ri-shard" data-x="70" data-y="78" data-s="1.1" d="M-3 -9L6 -2L3 9L-6 2Z"/><path class="ri-shard" data-x="160" data-y="40" data-s="0.7" d="M-3 -9L6 -2L3 9L-6 2Z"/><path class="ri-shard" data-x="676" data-y="60" data-s="0.8" d="M-3 -9L6 -2L3 9L-6 2Z"/><path class="ri-shard" data-x="752" data-y="104" data-s="1.2" d="M-3 -9L6 -2L3 9L-6 2Z"/><path class="ri-shard" data-x="640" data-y="186" data-s="0.6" d="M-3 -9L6 -2L3 9L-6 2Z"/><path class="ri-shard" data-x="120" data-y="188" data-s="0.65" d="M-3 -9L6 -2L3 9L-6 2Z"/><path class="ri-thread"/><path class="ri-name" transform="translate(210 20) scale(.387)" d="M368.56 357.4Q341.37 371 310.69 371Q283.5 371 261.19 362.63Q213.08 344.85 179.26 293.26Q170.55 280.71 146.84 245.15Q123.13 209.59 116.16 199.83Q103.96 180.66 96.64 178.91V175.43Q96.99 175.43 97.51 175.43Q98.03 175.43 98.73 175.43Q99.43 175.43 100.13 175.43Q100.82 175.43 101.87 175.43Q102.91 175.43 103.61 175.43Q121.39 175.43 136.38 167.41Q159.04 154.86 159.04 121.04Q159.04 96.29 145.1 82.87Q131.15 69.45 111.63 69.45H85.14V272.69Q85.14 281.75 91.76 288.2Q98.38 294.65 107.45 294.65H111.98V298.14H6V294.65H10.53Q19.25 294.65 25.87 288.38Q32.49 282.1 32.84 273.04V79.56Q32.49 70.49 26.05 64.04Q19.6 57.6 10.53 57.6H6V54.11H125.57Q170.55 54.11 195.3 74.68Q214.82 90.71 214.82 120Q214.82 149.28 195.82 167.58Q176.82 185.89 152.42 185.89Q150.33 185.89 147.89 185.54Q162.18 193.21 171.77 202.62Q181.35 212.03 188.5 220.4Q195.65 228.77 200.7 235.21Q205.76 241.66 214.12 252.3Q222.49 262.93 231.55 274.43Q240.62 285.94 251.6 297.97Q262.58 309.99 276 320.8Q289.42 331.61 303.37 338.58Q333 353.57 368.56 353.92Z M394.36 294.65H398.89V298.14H292.91V294.65H297.44Q306.51 294.65 312.96 288.2Q319.4 281.75 319.75 272.69V68.4L286.64 69.8Q253.87 71.19 253.87 94.2Q253.87 103.61 260.31 110.06Q266.76 116.51 278.27 116.51Q279.31 116.51 280.36 116.51V118.6Q273.39 121.04 268.51 121.04Q252.82 121.04 244.45 109.89Q238.53 102.22 238.53 92.46Q238.53 77.12 250.55 67.18Q262.58 57.25 287.68 55.5Q292.21 55.15 316.96 54.11Q373.44 52.02 398.89 47.14L399.59 50.62Q384.6 53.06 378.5 60.73Q372.39 68.4 372.05 83.39V272.69Q372.39 281.75 378.84 288.2Q385.29 294.65 394.36 294.65Z M428.87 294.65Q437.93 294.65 444.38 288.2Q450.83 281.75 451.18 272.69V78.51Q450.14 66.31 439.68 60.38Q434.45 57.6 428.87 57.6H424.34V54.11H522.3Q537.64 54.11 549.14 51.67Q560.65 49.23 564.13 47.83V108.84H560.3V104.66Q560.65 88.97 551.41 79.38Q542.17 69.8 526.48 69.1H503.47V170.55H558.9Q571.8 170.2 580.17 161.66Q588.54 153.12 588.54 140.57V137.43H591.67V217.96H588.54V215.17Q588.54 202.27 580.17 193.9Q571.8 185.54 559.25 185.19H503.47V283.15H571.45Q596.9 283.15 614.16 268.51Q631.42 253.87 639.78 227.02H643.27L626.88 298.14H424.34V294.65Z M1026.74 344.16 1028.14 347.64Q1008.62 357.06 988.75 357.06Q943.08 357.06 895.67 306.51L730.42 131.15V273.74Q730.42 282.45 736.7 288.55Q742.97 294.65 751.69 294.65H758.31V298.14H652.68V294.65H658.96Q668.02 294.65 674.3 288.55Q680.57 282.45 680.57 273.39V77.81Q663.49 58.29 654.77 50.45Q646.06 42.6 639.26 37.38Q632.46 32.15 626.19 28.66Q611.54 20.29 602.65 18.9Q593.77 17.5 585.92 17.5Q578.08 17.5 569.01 20.64L567.62 17.16Q586.79 6 607.01 6Q650.94 6 700.09 58.29L855.92 223.88V78.86Q855.57 69.8 849.3 63.7Q843.02 57.6 834.31 57.6H828.03V54.11H933.66V57.6H927.04Q918.33 57.6 912.05 63.7Q905.78 69.8 905.43 78.51V276.87L911 282.45Q913.1 284.54 917.45 289.6Q921.81 294.65 925.3 298.31Q928.78 301.97 934.19 307.55Q939.59 313.13 944.3 317.31Q949 321.5 955.45 326.38Q961.9 331.26 967.65 334.57Q973.41 337.88 980.73 340.84Q988.05 343.81 994.85 345.03Q1001.64 346.25 1009.84 346.25Q1018.03 346.25 1026.74 344.16Z"/></svg></h2><div class="ri-tags"><span>The House of Spiders</span><span>The Oracle&#x27;s Proxy</span><span>Index Nursefather</span></div><div class="ver st-ver">v1</div>
+    <p>Rien from Limbus Company. Model change for Yamato.</p>
+    
+    <h3>Install (normal DMM)</h3>
+    <div class="btns"><a class="btn primary" href="./files/rien/v1/rien_yamato_dir.vpk" download>Download Rien .vpk (95.3 MB)</a></div>
+    <p class="small">Drag the .vpk onto the DMM window, type a name and press <b>Add</b>.</p>
+    <h3>One click (DMM Nightly, or 2.4 and newer)</h3>
+    <div class="btns"><a class="btn" href="deadlock-mod-manager://sources/install?url=https%3A%2F%2Fclaudingitup.github.io%2Fforfriends%2Fdmm-source.json&amp;source=metors-mods&amp;listing=rien&amp;artifact=rien-yamato">Install Rien</a></div>
+  </div>
+</section>
 
 <section class="card" id="tool-hero-themes">
   <div class="body">
@@ -602,5 +647,41 @@ code { background: #241c1f; padding: 2px 6px; border-radius: 6px; word-break: br
   </div>
 </section>
 </main>
-</body>
+<script>
+(() => {
+  const card = document.querySelector('.special-rien'), video = card && card.querySelector('video'), thread = card && card.querySelector('.ri-thread');
+  if (!video || !thread) return;
+  const [on, off] = card.querySelector('.st-rien').dataset.smile.split(',').map(Number), shards = [...card.querySelectorAll('.ri-shard')];
+  const ease = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+  // Where the thread runs when he is calm: in from the left, through the eye of the R, behind the I, on under the name.
+  const P = [[-20, 156], [90, 146], [180, 116], [256, 66], [330, 118], [400, 152], [490, 164], [620, 152], [725, 142], [840, 152]];
+  const base = x => { let i = 1; while (i < P.length - 2 && x > P[i + 1][0]) i++;
+    const a = P[i - 1], b = P[i], c = P[i + 1], d = P[Math.min(P.length - 1, i + 2)], w = c[0] - b[0], u = Math.max(0, (x - b[0]) / w);
+    if (x < P[1][0]) { const v = (x - P[0][0]) / (P[1][0] - P[0][0]); return P[0][1] + (P[1][1] - P[0][1]) * v; }
+    const m0 = (c[1] - a[1]) / (c[0] - a[0]) * w, m1 = (d[1] - b[1]) / (d[0] - b[0]) * w, u2 = u * u, u3 = u2 * u;
+    return (2 * u3 - 3 * u2 + 1) * b[1] + (u3 - 2 * u2 + u) * m0 + (3 * u2 - 2 * u3) * c[1] + (u3 - u2) * m1; };
+  let last = -1;
+  const draw = t => {
+    const T = video.duration || 8, w = 2 * Math.PI / T, k = ease((t - on) / .22) * (1 - ease((t - off) / .32)), s = t - on, top = [], bot = [];
+    for (let x = -10; x <= 830; x += 8) {
+      const free = Math.min(1, Math.abs(x - 256) / 150);
+      const calm = base(x) + free * (6 * Math.sin(x / 95 - 2 * w * t) + 3 * Math.sin(x / 47 + 3 * w * t));
+      const m = (x - 410) / 165, inside = Math.abs(m) < 1, open = inside ? 1 - m * m : 0;            // the grin: 330 wide, under the name
+      const up = inside ? 169 + 7 * open : 169 - 20 * Math.min(1, (Math.abs(m) - 1) / 1.5);
+      const shake = s > 0 && s < 1 ? 9 * Math.exp(-6 * s) * Math.sin(x * .085 - s * 75) : 0;
+      const y = calm + (up - calm) * k + shake;
+      top.push(x + ' ' + (y - 1.9).toFixed(1)); bot.unshift(x + ' ' + (y + 1.9 + 25 * k * open).toFixed(1));
+    }
+    thread.setAttribute('d', 'M' + top.join('L') + 'L' + bot.join('L') + 'Z');
+    shards.forEach((e, i) => { const a = w * t * (i % 2 ? 1 : -1) + i * 1.7, d = e.dataset;
+      e.setAttribute('transform', `translate(${(+d.x + 16 * Math.cos(a)).toFixed(1)} ${(+d.y + 9 * Math.sin(a)).toFixed(1)}) rotate(${(24 * Math.sin(a + i)).toFixed(1)}) scale(${(d.s * (.65 + .35 * Math.cos(2 * a))).toFixed(3)} ${d.s})`); });
+    if (k !== last || k) { card.style.setProperty('--k', k.toFixed(3)); card.style.setProperty('--r', (ease((t - on) / .5) * 130).toFixed(1) + '%'); last = k; }
+  };
+  draw(0);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let seen = false, id = 0;
+  const loop = () => { draw(video.currentTime); id = seen ? requestAnimationFrame(loop) : 0; };
+  new IntersectionObserver(l => { seen = l[l.length - 1].isIntersecting; if (seen && !id) id = requestAnimationFrame(loop); }).observe(card);
+})();
+</script></body>
 </html>

@@ -283,7 +283,7 @@
         "id": "rien-v1",
         "contentRevision": "rien-v1-r1",
         "version": "v1",
-        "changelog": "First version here.",
+        "changelog": "Version 1: Rien's model with his own moves and weapons, voice, ability names and icons, effects, and an animated hero select and loading screen.",
         "filesDir": "rien/v1",
         "variants": [
           {
@@ -296,7 +296,7 @@
           }
         ]
       },
-      "cleared": false,
+      "cleared": true,
       "embedColor": "#c21a2c"
     }
   ],
