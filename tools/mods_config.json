@@ -280,11 +280,11 @@
         }
       },
       "release": {
-        "id": "rien-v1",
-        "contentRevision": "rien-v1-r1",
-        "version": "v1",
-        "changelog": "First version here.",
-        "filesDir": "rien/v1",
+        "id": "rien-v2",
+        "contentRevision": "rien-v2-r1",
+        "version": "v2",
+        "changelog": "Version 2: fixes the crash in online matches. Everyone who has version 1 should update, even if you only have him installed and somebody else plays Yamato. This version has not been played in an online match yet, so tell me if it still crashes.",
+        "filesDir": "rien/v2",
         "variants": [
           {
             "id": "rien",
@@ -296,7 +296,7 @@
           }
         ]
       },
-      "cleared": false,
+      "cleared": true,
       "embedColor": "#c21a2c"
     }
   ],

@@ -1,0 +1,48 @@
+{
+  "id": "rien",
+  "title": "Rien",
+  "availability": "available",
+  "isNsfw": false,
+  "description": "Rien from Limbus Company. Model change for Yamato.",
+  "descriptionFormat": "markdown",
+  "author": "MetorS",
+  "contentType": "skins",
+  "tags": [
+    "rien",
+    "limbus company",
+    "index",
+    "yamato",
+    "skin",
+    "model change"
+  ],
+  "images": [
+    "../media/rien_select_poster.jpg"
+  ],
+  "homepageUrl": "https://claudingitup.github.io/forfriends/#rien",
+  "updatedAt": "2027-01-01T01:59:53Z",
+  "release": {
+    "id": "rien-v2",
+    "contentRevision": "rien-v2-r1",
+    "version": "v2",
+    "publishedAt": "2027-01-01T01:59:53Z",
+    "changelog": "Version 2: fixes the crash in online matches. Everyone who has version 1 should update, even if you only have him installed and somebody else plays Yamato. This version has not been played in an online match yet, so tell me if it still crashes.",
+    "artifacts": [
+      {
+        "id": "rien-yamato",
+        "filename": "rien_yamato.zip",
+        "format": "zip",
+        "download": {
+          "url": "../files/rien/v2/rien_yamato.zip"
+        },
+        "size": 56507907,
+        "hashes": {
+          "sha256": "93a188cab1a2482a2dc82de19a1fe200febbd54ff6d698ee19b1b030925fd429"
+        }
+      }
+    ],
+    "installation": {
+      "mode": "manual"
+    }
+  },
+  "hero": "yamato"
+}
