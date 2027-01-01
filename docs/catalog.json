@@ -1,5 +1,5 @@
 {
-  "snapshotId": "snap-683be772e0559dee",
+  "snapshotId": "snap-d4861575f6942412",
   "items": [
     {
       "id": "black-flash",
@@ -99,6 +99,24 @@
         "model change"
       ],
       "detailUrl": "./mods/rien.json"
+    },
+    {
+      "id": "valencia",
+      "title": "Valencia",
+      "availability": "available",
+      "isNsfw": false,
+      "author": "AUTHOR",
+      "contentType": "skins",
+      "tags": [
+        "valencina",
+        "valencia",
+        "thumb nursefather",
+        "limbus company",
+        "mo & krill",
+        "skin",
+        "model change"
+      ],
+      "detailUrl": "./mods/valencia.json"
     }
   ]
 }

@@ -24,7 +24,7 @@ from urllib.parse import quote, urlsplit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Names shown on the grid when they differ from the capitalised hero id.
-HERO_NAMES = {None: "Every hero"}
+HERO_NAMES = {None: "Every hero", "mo-and-krill": "Mo & Krill"}
 GENERATED = ["dmm-source.json", "catalog.json", "links.json", "index.html", ".nojekyll", "mods", "files", "media"]
 
 

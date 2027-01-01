@@ -6,8 +6,8 @@ const fs = require('fs');
 const path = require('path');
 
 // Moment of the title animation / header video that looks best as a still (ms / s).
-const TITLE_MS = { kunigami: 4000, joker: 600 };
-const VIDEO_S = { joker: 0.3, flowery: 0.3, rien: 6.4 };
+const TITLE_MS = { kunigami: 4000, joker: 600, valencia: 4200 };
+const VIDEO_S = { joker: 0.3, flowery: 0.3, rien: 6.4, valencia: 8.6 };
 
 (async () => {
   const out = path.join(__dirname, 'media', 'embed');

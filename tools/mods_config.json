@@ -328,6 +328,57 @@
         "nameSize": "20cqw",
         "nameMax": "90px"
       }
+    },
+    {
+      "id": "valencia",
+      "title": "Valencia",
+      "author": "AUTHOR",
+      "hero": "mo-and-krill",
+      "contentType": "skins",
+      "tags": [
+        "valencina",
+        "valencia",
+        "thumb nursefather",
+        "limbus company",
+        "mo & krill",
+        "skin",
+        "model change"
+      ],
+      "image": "valencia_select_poster.jpg",
+      "isNsfw": false,
+      "descriptionFile": "valencia.md",
+      "special": {
+        "headerVideo": "valencia_select.mp4",
+        "headerPoster": "valencia_select_poster.jpg",
+        "title": {
+          "style": "valencia",
+          "text": "VALENCIA"
+        }
+      },
+      "release": {
+        "id": "valencia-v11",
+        "contentRevision": "valencia-v11-r1",
+        "version": "v11",
+        "changelog": "First version for friends.",
+        "filesDir": "valencia/v11",
+        "variants": [
+          {
+            "id": "valencia",
+            "label": "Valencia",
+            "artifactId": "valencia-krill",
+            "filename": "valencia_krill.zip",
+            "vpkPath": "valencia_krill_dir.vpk",
+            "default": true
+          }
+        ]
+      },
+      "cleared": true,
+      "embedColor": "#c41b17",
+      "tile": {
+        "focus": "47% 40%",
+        "nameSize": "17cqw",
+        "nameMax": "84px"
+      }
     }
   ],
   "tools": [

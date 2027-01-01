@@ -1,0 +1,49 @@
+{
+  "id": "valencia",
+  "title": "Valencia",
+  "availability": "available",
+  "isNsfw": false,
+  "description": "Valencina, the Thumb Nursefather from Limbus Company, for Mo & Krill. New model, her own animations for every move, Limbus voice, sword sounds and blade effects, and her own hero select screen. Her swords stay sheathed until a fight starts. Turn off any other Mo & Krill skin.\n\nCredits: model by Glayer3d. Voice, icons, sounds and pictures from Limbus Company by Project Moon. Shin and Mang effects from the Rien mod.",
+  "descriptionFormat": "markdown",
+  "author": "AUTHOR",
+  "contentType": "skins",
+  "tags": [
+    "valencina",
+    "valencia",
+    "thumb nursefather",
+    "limbus company",
+    "mo & krill",
+    "skin",
+    "model change"
+  ],
+  "images": [
+    "../media/valencia_select_poster.jpg"
+  ],
+  "homepageUrl": "https://claudingitup.github.io/forfriends/#valencia",
+  "updatedAt": "2027-01-01T03:59:28Z",
+  "release": {
+    "id": "valencia-v11",
+    "contentRevision": "valencia-v11-r1",
+    "version": "v11",
+    "publishedAt": "2027-01-01T03:59:28Z",
+    "changelog": "First version for friends.",
+    "artifacts": [
+      {
+        "id": "valencia-krill",
+        "filename": "valencia_krill.zip",
+        "format": "zip",
+        "download": {
+          "url": "../files/valencia/v11/valencia_krill.zip"
+        },
+        "size": 53478300,
+        "hashes": {
+          "sha256": "41ced5e1552d4bb3ff5398db00fc0a3c226dc3ba4168d65c96c911812067f3ea"
+        }
+      }
+    ],
+    "installation": {
+      "mode": "manual"
+    }
+  },
+  "hero": "mo-and-krill"
+}
