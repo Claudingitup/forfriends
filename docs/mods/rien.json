@@ -25,7 +25,7 @@
     "contentRevision": "rien-v2-r1",
     "version": "v2",
     "publishedAt": "2027-01-01T01:59:53Z",
-    "changelog": "Version 2: fixes the crash in online matches. Everyone who has version 1 should update, even if you only have him installed and somebody else plays Yamato. This version has not been played in an online match yet, so tell me if it still crashes.",
+    "changelog": "Version 2: fixes the crash in online matches. Everyone who has version 1 should update, even if you only have him installed and somebody else plays Yamato. Played through a full online match without a crash. Tell me if it still crashes.",
     "artifacts": [
       {
         "id": "rien-yamato",
