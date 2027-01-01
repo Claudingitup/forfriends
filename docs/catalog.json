@@ -1,5 +1,5 @@
 {
-  "snapshotId": "snap-4bcb53783735ee17",
+  "snapshotId": "snap-0659ac14fd697149",
   "items": [
     {
       "id": "black-flash",
@@ -82,23 +82,6 @@
         "model change"
       ],
       "detailUrl": "./mods/joker.json"
-    },
-    {
-      "id": "rien",
-      "title": "Rien",
-      "availability": "available",
-      "isNsfw": false,
-      "author": "MetorS",
-      "contentType": "skins",
-      "tags": [
-        "rien",
-        "limbus company",
-        "index",
-        "yamato",
-        "skin",
-        "model change"
-      ],
-      "detailUrl": "./mods/rien.json"
     }
   ]
 }

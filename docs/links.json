@@ -99,19 +99,6 @@
         "vpkSize": 35216453,
         "vpkSha256": "79fb71a2b50e1d784ab059f27625dae69a3c5a70e5c9c070822ae406b6401862"
       }
-    ],
-    "rien": [
-      {
-        "label": "Rien",
-        "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fclaudingitup.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=rien&artifact=rien-yamato",
-        "default": true,
-        "zip": "./files/rien/v1/rien_yamato.zip",
-        "size": 56795103,
-        "sha256": "15c353fca4740dcf7268dfcb8f5079ad729620825f48373ece55da34dce389ab",
-        "vpk": "./files/rien/v1/rien_yamato_dir.vpk",
-        "vpkSize": 95257671,
-        "vpkSha256": "6fe306134cf1c1b5382af328cbfb5ef21a332b8bad96ffe3f50a013449bc2eac"
-      }
     ]
   }
 }
