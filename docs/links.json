@@ -112,6 +112,19 @@
         "vpkSize": 91303229,
         "vpkSha256": "2b318ed8a85d08e12d1d85065fc1a5be562e56ea82efaa7805ded7085272c41b"
       }
+    ],
+    "valencia": [
+      {
+        "label": "Valencia",
+        "install": "deadlock-mod-manager://sources/install?url=https%3A%2F%2Fclaudingitup.github.io%2Fforfriends%2Fdmm-source.json&source=metors-mods&listing=valencia&artifact=valencia-krill",
+        "default": true,
+        "zip": "./files/valencia/v11/valencia_krill.zip",
+        "size": 53478300,
+        "sha256": "41ced5e1552d4bb3ff5398db00fc0a3c226dc3ba4168d65c96c911812067f3ea",
+        "vpk": "./files/valencia/v11/valencia_krill_dir.vpk",
+        "vpkSize": 79811043,
+        "vpkSha256": "621356d2ae743e106fc1707e6a915219da36072361876092834a1f31dd1fa5b5"
+      }
     ]
   }
 }
